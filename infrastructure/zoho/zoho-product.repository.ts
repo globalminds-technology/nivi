@@ -177,6 +177,7 @@ export class ZohoProductRepository implements ProductRepository {
     try {
       response = await this.http.post<ZohoItemDetailResponse>("items", payload);
     } catch (err: unknown) {
+      // 1. If Zoho organization has inventory tracking disabled in preferences (Error code 8)
       if (
         err instanceof ZohoApiError &&
         err.code === 8 &&
@@ -191,6 +192,33 @@ export class ZohoProductRepository implements ProductRepository {
         delete fallbackPayload.initial_stock_rate;
         delete fallbackPayload.inventory_account_id;
         response = await this.http.post<ZohoItemDetailResponse>("items", fallbackPayload);
+      } else if (
+        err instanceof ZohoApiError &&
+        (err.code === 57 || err.code === 36 || (err.message && err.message.toLowerCase().includes("custom field")))
+      ) {
+        // 2. If Zoho rejects custom fields (e.g. unconfigured cf_fabric_type, cf_occasion, or missing permissions)
+        console.warn(
+          `[zoho-repo:create] Zoho rejected custom fields (${err.message}). Retrying without quiz custom fields...`,
+        );
+        const basicPayload = { ...payload };
+        // Keep only standard custom fields if present
+        if (Array.isArray(payload.custom_fields)) {
+          const allowedFields = ["cf_gallery_images", "cf_category", "cf_display_tags", "cf_offer_active", "cf_offer_type", "cf_offer_value", "cf_offer_label", "cf_offer_expiry"];
+          basicPayload.custom_fields = (payload.custom_fields as Array<{ api_name: string; value: unknown }>).filter((f) =>
+            allowedFields.includes(f.api_name),
+          );
+          if ((basicPayload.custom_fields as Array<unknown>).length === 0) {
+            delete basicPayload.custom_fields;
+          }
+        }
+        try {
+          response = await this.http.post<ZohoItemDetailResponse>("items", basicPayload);
+        } catch (innerErr) {
+          // If still failing, retry completely clean without custom_fields
+          const cleanPayload = { ...basicPayload };
+          delete cleanPayload.custom_fields;
+          response = await this.http.post<ZohoItemDetailResponse>("items", cleanPayload);
+        }
       } else {
         throw err;
       }

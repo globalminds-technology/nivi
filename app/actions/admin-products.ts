@@ -39,6 +39,9 @@ export async function createProductAction(
       return { success: false, error: err.message };
     }
     console.error("Error creating product:", err);
+    if (err instanceof Error) {
+      return { success: false, error: err.message };
+    }
     return { success: false, error: "An unexpected error occurred while creating the product in Zoho Books." };
   }
 }

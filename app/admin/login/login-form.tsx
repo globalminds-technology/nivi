@@ -28,9 +28,9 @@ export function LoginForm() {
         <div className="flex flex-col items-center justify-center space-y-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/nivi-logo.jpeg"
+            src="/nivi-logo-transparent.png"
             alt="NiVi Emblem"
-            className="h-16 w-auto object-contain rounded-2xl shadow-sm border border-[#C9A45C]/35"
+            className="h-16 w-auto object-contain select-none pointer-events-none drop-shadow-md"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

@@ -201,7 +201,7 @@ export function Footer() {
                       </Link>
                     </li>
                     <li>
-                      <Link href="/collections?tag=new_arrival" className="hover:text-[#073C35] transition-colors inline-block">
+                      <Link href="/collections?sort=newest" className="hover:text-[#073C35] transition-colors inline-block">
                         New Arrivals
                       </Link>
                     </li>
@@ -445,7 +445,7 @@ export function Footer() {
                       <ul className="space-y-0.5 text-[10px] text-[#221811] font-medium">
                         <li><Link href="/collections" className="hover:text-[#073C35] transition-colors inline-block">Collections</Link></li>
                         <li><Link href="/collections" className="hover:text-[#073C35] transition-colors inline-block">Sarees</Link></li>
-                        <li><Link href="/collections?tag=new_arrival" className="hover:text-[#073C35] transition-colors inline-block">New Arrivals</Link></li>
+                        <li><Link href="/collections?sort=newest" className="hover:text-[#073C35] transition-colors inline-block">New Arrivals</Link></li>
                         <li><Link href="/offers" className="hover:text-[#073C35] transition-colors inline-block">Special Offers</Link></li>
                       </ul>
                     </div>
@@ -600,7 +600,7 @@ export function Footer() {
                     <ul className="space-y-1 text-[10.5px] md:text-[11.5px] text-[#221811] font-medium leading-tight">
                       <li><Link href="/collections" className="hover:text-[#073C35]">Collections</Link></li>
                       <li><Link href="/collections" className="hover:text-[#073C35]">Sarees</Link></li>
-                      <li><Link href="/collections?tag=new_arrival" className="hover:text-[#073C35]">New Arrivals</Link></li>
+                      <li><Link href="/collections?sort=newest" className="hover:text-[#073C35]">New Arrivals</Link></li>
                       <li><Link href="/offers" className="hover:text-[#073C35]">Offers</Link></li>
                     </ul>
                   </div>

@@ -268,7 +268,7 @@ export function Header({ products = [], categories }: HeaderProps) {
               </Link>
 
               <Link
-                href="/collections?tag=new_arrival"
+                href="/collections?sort=newest"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#023036]/5 transition-colors"
               >

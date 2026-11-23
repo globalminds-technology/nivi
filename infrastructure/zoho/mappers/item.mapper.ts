@@ -262,7 +262,9 @@ export class ZohoItemMapper {
     const payload: Record<string, unknown> = {};
 
     if (props.name !== undefined) payload.name = props.name;
-    if (props.sku !== undefined && props.sku.trim()) payload.sku = props.sku.trim();
+    if (props.sku !== undefined && props.sku.trim()) {
+      payload.sku = props.sku.trim();
+    }
     if (props.description !== undefined) payload.description = props.description;
     if (props.price !== undefined) payload.rate = Money.toMajor(props.price);
     if (props.costPrice !== undefined) {
@@ -311,6 +313,14 @@ export class ZohoItemMapper {
     // In Phase 1, unconfigured custom fields cause Zoho API error 57 (not authorized).
     const customFields: Array<{ api_name: string; value: unknown }> = [];
 
+    // Ensure mandatory custom field SKU in Zoho is also populated if configured as custom field
+    if (props.sku !== undefined && props.sku.trim()) {
+      customFields.push({
+        api_name: "cf_sku",
+        value: props.sku.trim(),
+      });
+    }
+
     if (props.gallery && props.gallery.length > 0) {
       customFields.push({
         api_name: "cf_gallery_images",
@@ -343,19 +353,25 @@ export class ZohoItemMapper {
       if (props.attributes.occasion && props.attributes.occasion.length > 0) {
         customFields.push({
           api_name: "cf_occasion",
-          value: Array.from(props.attributes.occasion),
+          value: Array.isArray(props.attributes.occasion)
+            ? props.attributes.occasion.join(", ")
+            : String(props.attributes.occasion),
         });
       }
       if (props.attributes.style && props.attributes.style.length > 0) {
         customFields.push({
           api_name: "cf_style_preference",
-          value: Array.from(props.attributes.style),
+          value: Array.isArray(props.attributes.style)
+            ? props.attributes.style.join(", ")
+            : String(props.attributes.style),
         });
       }
       if (props.attributes.comfort && props.attributes.comfort.length > 0) {
         customFields.push({
           api_name: "cf_comfort_feel",
-          value: Array.from(props.attributes.comfort),
+          value: Array.isArray(props.attributes.comfort)
+            ? props.attributes.comfort.join(", ")
+            : String(props.attributes.comfort),
         });
       }
       if (props.attributes.border) {

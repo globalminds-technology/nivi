@@ -180,12 +180,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <Link href="/collections" className="hover:text-[#073C35] transition-colors">
             Collections
           </Link>
-          {product.category && (
-            <>
-              <span>/</span>
-              <span className="text-[#6B5A4A]">{product.category}</span>
-            </>
-          )}
           <span>/</span>
           <span className="text-[#221811] font-medium truncate max-w-[200px] sm:max-w-xs">
             {product.name}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Truck,
   RotateCcw,
@@ -36,6 +36,12 @@ export function StorePoliciesDialog({
   defaultTab = "shipping",
 }: StorePoliciesDialogProps) {
   const [activeTab, setActiveTab] = useState<PolicyTabKey>(defaultTab);
+
+  useEffect(() => {
+    if (open && defaultTab) {
+      setActiveTab(defaultTab);
+    }
+  }, [open, defaultTab]);
 
   if (!open) return null;
 

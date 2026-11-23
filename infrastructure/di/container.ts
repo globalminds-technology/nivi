@@ -179,8 +179,41 @@ export const container = {
   getRazorpayWebhookSecret: () => env().RAZORPAY_WEBHOOK_SECRET,
   getZohoItemImage: (itemId: string) => productRepository().getItemImage?.(itemId) ?? Promise.resolve(null),
   uploadProductImage: async (itemId: string, imageBlob: Blob | Uint8Array, filename: string) => {
-    if (!productRepository().uploadPrimaryImage) throw new Error("Image upload not supported");
-    const url = await productRepository().uploadPrimaryImage!(itemId, imageBlob, filename);
+    const config = env();
+    const hasR2 = !!(config.R2_ACCOUNT_ID && config.R2_ACCESS_KEY_ID && config.R2_SECRET_ACCESS_KEY && config.R2_BUCKET_NAME);
+
+    let url: string;
+    if (hasR2) {
+      try {
+        const storage = imageStorage() as R2ImageStorage;
+        const ext = filename.toLowerCase().split(".").pop();
+        const contentType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+        const buffer = imageBlob instanceof Uint8Array ? imageBlob : new Uint8Array(await (imageBlob as Blob).arrayBuffer());
+        
+        // Fetch product to get clean SKU if available
+        const product = await productRepository().getById(itemId);
+        const sku = product?.sku || itemId;
+        
+        url = await storage.uploadPrimaryDirect(sku as any, buffer, contentType);
+
+        // Also update the product's gallery so the primary photo is saved in Zoho's cf_gallery_images
+        if (product) {
+          const currentGallery = [...product.gallery];
+          if (!currentGallery.includes(url)) {
+            currentGallery.unshift(url);
+            await productRepository().update(itemId, { gallery: currentGallery });
+          }
+        }
+      } catch (r2Err) {
+        console.warn("[uploadProductImage] Cloudflare R2 direct upload failed, falling back to Zoho image:", r2Err);
+        if (!productRepository().uploadPrimaryImage) throw r2Err;
+        url = await productRepository().uploadPrimaryImage!(itemId, imageBlob, filename);
+      }
+    } else {
+      if (!productRepository().uploadPrimaryImage) throw new Error("Image upload not supported");
+      url = await productRepository().uploadPrimaryImage!(itemId, imageBlob, filename);
+    }
+
     await cacheInvalidator().revalidateTag("products");
     await cacheInvalidator().revalidateTag(`product:id:${itemId}`);
     return url;

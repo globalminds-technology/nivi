@@ -675,10 +675,10 @@ export function CheckoutView({ products }: CheckoutViewProps) {
       const targetWhatsappNumber = "919150992863"; // NiVi Official WhatsApp Concierge
       const whatsappUrl = `https://wa.me/${targetWhatsappNumber}?text=${encodeURIComponent(waOrderMessage)}`;
 
-      // UPI deep-link specification: upi://pay?pa=...&pn=...&am=...&cu=INR&tn=...
-      const upiVpa = "9150992863@upi"; // Default business UPI VPA linked to NiVi phone number
-      const upiPayUrl = `upi://pay?pa=${encodeURIComponent(upiVpa)}&pn=${encodeURIComponent("NiVi Sarees")}&am=${totalAmountMajor}&cu=INR&tn=${encodeURIComponent(`Order ${res.orderId}`)}`;
-      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=${encodeURIComponent(upiPayUrl)}`;
+      // UPI Payment via Google Pay QR: svijisaravanan@okhdfcbank
+      const upiVpa = "svijisaravanan@okhdfcbank";
+      const upiPayUrl = `upi://pay?pa=${encodeURIComponent(upiVpa)}&pn=${encodeURIComponent("NiVi")}&am=${totalAmountMajor}&cu=INR&tn=${encodeURIComponent(`Order ${res.orderId}`)}`;
+      const qrUrl = "/nivi-upi-qr.png";
 
       setWhatsappOrderData({
         orderId: res.orderId,
@@ -2264,20 +2264,20 @@ export function CheckoutView({ products }: CheckoutViewProps) {
 
       {/* WhatsApp Checkout & UPI QR Code Dialogue Modal */}
       {whatsappOrderModalOpen && whatsappOrderData && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-3xl bg-[#FFFDF9] border-2 border-[#C9A45C] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 max-h-[92vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-md sm:max-w-lg rounded-3xl bg-[#FFFDF9] border-2 border-[#C9A45C] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col">
             
             {/* Modal Header */}
-            <div className="px-5 py-4 bg-gradient-to-r from-[#04201c] via-[#073C35] to-[#0A483F] text-white flex items-center justify-between shrink-0">
+            <div className="px-5 py-3 sm:py-3.5 bg-gradient-to-r from-[#04201c] via-[#073C35] to-[#0A483F] text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
-                  <MessageCircle className="w-5 h-5" />
+                <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                  <MessageCircle className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#FFFDF9] leading-tight">
+                  <h3 className="font-serif text-base font-bold text-[#FFFDF9] leading-tight">
                     WhatsApp Order Checkout
                   </h3>
-                  <p className="text-[11px] text-[#E5C378] font-mono">
+                  <p className="text-[10.5px] text-[#E5C378] font-mono">
                     Order Ref: #{whatsappOrderData.orderId}
                   </p>
                 </div>
@@ -2286,83 +2286,76 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               <button
                 type="button"
                 onClick={() => setWhatsappOrderModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer text-sm"
                 aria-label="Close modal"
               >
                 ✕
               </button>
             </div>
 
-            {/* Modal Body */}
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-[#30251F]">
+            {/* Modal Body - Compact, No-Scroll Layout */}
+            <div className="p-4 sm:p-5 space-y-3 sm:space-y-3.5 text-[#30251F]">
               
               {/* Order Total Highlight */}
-              <div className="p-4 rounded-2xl bg-[#FAF6EE] border border-[#C9A45C]/50 flex items-center justify-between">
+              <div className="px-4 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/50 flex items-center justify-between">
                 <div>
-                  <span className="text-xs font-semibold text-[#6B5A4A] uppercase tracking-wider block">
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-[#6B5A4A] uppercase tracking-wider block">
                     Total Amount Due
                   </span>
-                  <span className="text-2xl sm:text-3xl font-mono font-bold text-[#073C35]">
+                  <span className="text-xl sm:text-2xl font-mono font-bold text-[#073C35] leading-none">
                     {whatsappOrderData.totalFormatted}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[11px] text-emerald-800 bg-emerald-100 font-semibold px-2.5 py-1 rounded-full border border-emerald-300 inline-block">
+                  <span className="text-[10.5px] text-emerald-800 bg-emerald-100 font-semibold px-2.5 py-0.5 rounded-full border border-emerald-300 inline-block">
                     Concierge Ready
                   </span>
                 </div>
               </div>
 
-              {/* UPI Payment QR Code Section */}
-              <div className="text-center p-4 sm:p-5 rounded-2xl bg-white border border-[#E7DFD5] shadow-xs space-y-3">
-                <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#073C35] uppercase tracking-wider">
-                  <QrCode className="w-4 h-4 text-[#C9A45C]" />
-                  <span>Scan QR with Any UPI App</span>
-                </div>
-
-                <div className="relative inline-block p-3 rounded-2xl bg-[#FAF8F5] border-2 border-dashed border-[#C9A45C]/60 shadow-inner">
+              {/* UPI Payment QR Code Section - Scaled to fit comfortably without scrolling */}
+              <div className="text-center p-3 rounded-2xl bg-white border border-[#E7DFD5] shadow-xs">
+                <div className="relative inline-block p-2 rounded-xl bg-[#FAF8F5] border-2 border-dashed border-[#C9A45C]/60 shadow-inner">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={whatsappOrderData.qrUrl}
-                    alt="UPI Payment QR Code"
-                    width={200}
-                    height={200}
-                    className="w-48 h-48 sm:w-52 sm:h-52 mx-auto rounded-lg object-contain bg-white p-1"
+                    src="/nivi-upi-qr.png"
+                    alt="NiVi UPI Payment QR Code"
+                    width={180}
+                    height={195}
+                    className="w-40 sm:w-44 mx-auto rounded-lg object-contain bg-white shadow-xs"
+                    suppressHydrationWarning
                   />
-                  <div className="mt-2 flex items-center justify-center gap-2 text-[11px] font-mono text-[#5C4D42]">
-                    <span>UPI ID: <strong>9150992863@upi</strong></span>
+                  <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-mono text-[#30251F]">
+                    <span>UPI ID: <strong>svijisaravanan@okhdfcbank</strong></span>
                     <button
                       type="button"
                       onClick={() => {
-                        navigator.clipboard.writeText("9150992863@upi");
+                        navigator.clipboard.writeText("svijisaravanan@okhdfcbank");
                         toast.success("UPI ID copied to clipboard!");
                       }}
-                      className="text-[#073C35] hover:text-[#C9A45C] transition-colors cursor-pointer"
+                      className="text-[#073C35] hover:text-[#C9A45C] transition-colors cursor-pointer p-0.5"
                       title="Copy UPI ID"
+                      aria-label="Copy UPI ID"
                     >
                       <Copy className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
-
-                <p className="text-[11px] text-[#786960] max-w-xs mx-auto">
-                  Scan using Google Pay, PhonePe, Paytm, or BHIM to pay {whatsappOrderData.totalFormatted}.
-                </p>
               </div>
 
               {/* Customer & Item Preview */}
-              <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7DFD5] text-xs space-y-1.5">
+              <div className="px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E7DFD5] text-[11px] sm:text-xs space-y-1">
                 <div className="flex justify-between text-[#6B5A4A]">
                   <span>Customer:</span>
                   <span className="font-semibold text-[#30251F]">{whatsappOrderData.customerSummary}</span>
                 </div>
-                <div className="border-t border-[#E7DFD5]/60 pt-1.5 text-[#5C4D42] text-[11px] space-y-1 whitespace-pre-line">
+                <div className="border-t border-[#E7DFD5]/60 pt-1 text-[#5C4D42] text-[10.5px] sm:text-[11px] whitespace-pre-line line-clamp-2">
                   {whatsappOrderData.itemsSummary}
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="space-y-2.5 pt-1">
+              <div className="space-y-1.5 pt-0.5">
                 <a
                   href={whatsappOrderData.whatsappUrl}
                   target="_blank"
@@ -2371,14 +2364,14 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                     clearCart();
                     toast.success("Opening WhatsApp with your order summary!");
                   }}
-                  className="w-full h-12 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-md hover:shadow-lg transition-all"
+                  className="w-full h-11 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
                 >
-                  <MessageCircle className="w-5 h-5 fill-white" />
+                  <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Send Order to WhatsApp Concierge</span>
-                  <ExternalLink className="w-4 h-4 opacity-80" />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
                 </a>
 
-                <p className="text-center text-[11px] text-[#786960]">
+                <p className="text-center text-[10px] sm:text-[10.5px] text-[#786960]">
                   Our team will verify your payment screenshot on WhatsApp and dispatch your order with tracking!
                 </p>
               </div>

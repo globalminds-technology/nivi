@@ -120,6 +120,29 @@ export class R2ImageStorage implements ImageStorage {
     return `${bucketUrl.replace(/\/+$/, "")}/${key}`;
   }
 
+  async uploadPrimaryDirect(
+    sku: Sku,
+    buffer: Uint8Array,
+    contentType: ImageContentType,
+  ): Promise<string> {
+    const { client, bucketName, bucketUrl } = this.getClient();
+    const ext = contentType === "image/png" ? "png" : contentType === "image/webp" ? "webp" : "jpg";
+    const cleanSku = String(sku).toUpperCase().replace(/[^A-Z0-9_-]/g, "_");
+    const key = `products/${cleanSku}/01.${ext}`;
+
+    await client.send(
+      new PutObjectCommand({
+        Bucket: bucketName,
+        Key: key,
+        Body: buffer,
+        ContentType: contentType,
+        CacheControl: "public, max-age=31536000, immutable",
+      }),
+    );
+
+    return `${bucketUrl.replace(/\/+$/, "")}/${key}`;
+  }
+
   async uploadGalleryDirect(
     sku: Sku,
     index: number,

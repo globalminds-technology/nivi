@@ -103,9 +103,9 @@ export function Header({ products = [], categories }: HeaderProps) {
             <Link href="/" className="flex items-center gap-2.5 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo.jpeg"
+                src="/nivi-logo-transparent.png"
                 alt="NiVi"
-                className="h-11 sm:h-12 w-auto object-contain rounded-xl shadow-xs"
+                className="h-11 sm:h-12 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -126,9 +126,9 @@ export function Header({ products = [], categories }: HeaderProps) {
             <Link href="/" className="flex items-center gap-2 md:gap-2.5 lg:gap-3.5 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo.jpeg"
+                src="/nivi-logo-transparent.png"
                 alt="NiVi"
-                className="h-10 md:h-11 lg:h-13 xl:h-15 w-auto object-contain rounded-xl sm:rounded-2xl shadow-xs"
+                className="h-10 md:h-11 lg:h-13 xl:h-15 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -156,11 +156,10 @@ export function Header({ products = [], categories }: HeaderProps) {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`text-[11.5px] md:text-[12px] lg:text-[13px] xl:text-[14px] font-medium tracking-wide transition-all duration-200 relative py-1 shrink-0 whitespace-nowrap ${
-                      isActive
-                        ? "text-[#073C35] font-semibold"
-                        : "text-[#30251F]/80 hover:text-[#073C35]"
-                    }`}
+                    className={`text-[11.5px] md:text-[12px] lg:text-[13px] xl:text-[14px] font-medium tracking-wide transition-all duration-200 relative py-1 shrink-0 whitespace-nowrap ${isActive
+                      ? "text-[#073C35] font-semibold"
+                      : "text-[#30251F]/80 hover:text-[#073C35]"
+                      }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
@@ -238,9 +237,9 @@ export function Header({ products = [], categories }: HeaderProps) {
               <div className="flex items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/nivi-logo.jpeg"
+                  src="/nivi-logo-transparent.png"
                   alt="NiVi"
-                  className="h-9 w-auto object-contain rounded-md ring-1 ring-[#023036]/10"
+                  className="h-9 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
                 <span className="font-serif text-lg font-bold text-[#023036]">NiVi</span>
               </div>
@@ -346,11 +345,10 @@ export function Header({ products = [], categories }: HeaderProps) {
           {/* 1. Home */}
           <Link
             href="/"
-            className={`flex flex-col items-center justify-center py-1 transition-colors ${
-              pathname === "/"
-                ? "text-[#073C35] font-bold"
-                : "text-[#6B5A4A] hover:text-[#073C35]"
-            }`}
+            className={`flex flex-col items-center justify-center py-1 transition-colors ${pathname === "/"
+              ? "text-[#073C35] font-bold"
+              : "text-[#6B5A4A] hover:text-[#073C35]"
+              }`}
           >
             <div className="relative">
               <Home className={`h-5 w-5 ${pathname === "/" ? "stroke-[2.4px]" : "stroke-[1.8px]"}`} />
@@ -361,11 +359,10 @@ export function Header({ products = [], categories }: HeaderProps) {
           {/* 2. Collections */}
           <Link
             href="/collections"
-            className={`flex flex-col items-center justify-center py-1 transition-colors ${
-              pathname.startsWith("/collections")
-                ? "text-[#073C35] font-bold"
-                : "text-[#6B5A4A] hover:text-[#073C35]"
-            }`}
+            className={`flex flex-col items-center justify-center py-1 transition-colors ${pathname.startsWith("/collections")
+              ? "text-[#073C35] font-bold"
+              : "text-[#6B5A4A] hover:text-[#073C35]"
+              }`}
           >
             <div className="relative">
               <LayoutGrid className="h-5 w-5 stroke-[1.8px]" />
@@ -378,9 +375,8 @@ export function Header({ products = [], categories }: HeaderProps) {
             type="button"
             onClick={() => setCartOpen(true)}
             aria-label="Shopping Bag"
-            className={`flex flex-col items-center justify-center py-1 transition-colors relative ${
-              cartOpen ? "text-[#073C35] font-bold" : "text-[#6B5A4A] hover:text-[#073C35]"
-            }`}
+            className={`flex flex-col items-center justify-center py-1 transition-colors relative ${cartOpen ? "text-[#073C35] font-bold" : "text-[#6B5A4A] hover:text-[#073C35]"
+              }`}
           >
             <div className="relative">
               <ShoppingBag className="h-5 w-5 stroke-[1.8px]" />
@@ -396,17 +392,15 @@ export function Header({ products = [], categories }: HeaderProps) {
           {/* 4. Wishlist */}
           <Link
             href="/wishlist"
-            className={`flex flex-col items-center justify-center py-1 transition-colors ${
-              pathname === "/wishlist"
-                ? "text-[#073C35] font-bold"
-                : "text-[#6B5A4A] hover:text-[#073C35]"
-            }`}
+            className={`flex flex-col items-center justify-center py-1 transition-colors ${pathname === "/wishlist"
+              ? "text-[#073C35] font-bold"
+              : "text-[#6B5A4A] hover:text-[#073C35]"
+              }`}
           >
             <div className="relative">
               <Heart
-                className={`h-5 w-5 ${
-                  pathname === "/wishlist" ? "fill-[#DCAEB6] text-[#073C35] stroke-[2px]" : "stroke-[1.8px]"
-                }`}
+                className={`h-5 w-5 ${pathname === "/wishlist" ? "fill-[#DCAEB6] text-[#073C35] stroke-[2px]" : "stroke-[1.8px]"
+                  }`}
               />
               {wishlistCount > 0 && (
                 <span className="absolute -top-1.5 -right-2.5 h-4 min-w-4 px-1 rounded-full bg-[#DCAEB6] text-[#30251F] font-mono text-[9px] flex items-center justify-center font-bold shadow-xs">

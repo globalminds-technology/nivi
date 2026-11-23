@@ -130,13 +130,13 @@ export function Footer() {
               <div className="flex items-start justify-between gap-2 md:gap-3 xl:gap-5">
                 {/* 1. BRAND IDENTITY COLUMN */}
                 <div className="flex items-start gap-2 md:gap-3 xl:gap-4 max-w-[240px] md:max-w-[300px] xl:max-w-[380px]">
-                  {/* Header-Style Logo Container (Bigger, Clean without border or zoom) */}
+                  {/* Header-Style Logo Container (Clean matching page background) */}
                   <Link href="/" className="shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/nivi-logo.jpeg"
+                      src="/nivi-logo-transparent.png"
                       alt="NiVi"
-                      className="h-11 md:h-14 lg:h-18 xl:h-[84px] w-auto object-contain rounded-xl lg:rounded-2xl shadow-xs"
+                      className="h-11 md:h-14 lg:h-18 xl:h-[84px] w-auto object-contain select-none pointer-events-none drop-shadow-md"
                     />
                   </Link>
 
@@ -233,7 +233,7 @@ export function Footer() {
                         onClick={() => handleOpenPolicy("disclaimers")}
                         className="hover:text-[#073C35] transition-colors text-left inline-block cursor-pointer"
                       >
-                        Craftsmanship
+                        Craft Disclaimers
                       </button>
                     </li>
                   </ul>
@@ -341,7 +341,7 @@ export function Footer() {
                   <span className="text-[#EAE0D0]/40">|</span>
                   <button
                     type="button"
-                    onClick={() => handleOpenPolicy("shipping")}
+                    onClick={() => handleOpenPolicy("cancellation")}
                     className="hover:text-white transition-colors cursor-pointer"
                   >
                     Terms & Conditions
@@ -388,9 +388,9 @@ export function Footer() {
                   <Link href="/" className="shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/nivi-logo.jpeg"
+                      src="/nivi-logo-transparent.png"
                       alt="NiVi"
-                      className="h-11 w-auto object-contain rounded-xl shadow-xs"
+                      className="h-11 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                     />
                   </Link>
 
@@ -457,7 +457,7 @@ export function Footer() {
                       </h4>
                       <ul className="space-y-0.5 text-[10px] text-[#221811] font-medium">
                         <li><Link href="/about" className="hover:text-[#073C35] transition-colors inline-block">Our Story</Link></li>
-                        <li><button type="button" onClick={() => handleOpenPolicy("disclaimers")} className="hover:text-[#073C35] transition-colors text-left inline-block">Craftsmanship</button></li>
+                        <li><button type="button" onClick={() => handleOpenPolicy("disclaimers")} className="hover:text-[#073C35] transition-colors text-left inline-block">Craft Disclaimers</button></li>
                       </ul>
                     </div>
 
@@ -531,7 +531,7 @@ export function Footer() {
                           <span className="text-[#8A5A12]/40">•</span>
                           <button
                             type="button"
-                            onClick={() => handleOpenPolicy("shipping")}
+                            onClick={() => handleOpenPolicy("cancellation")}
                             className="hover:text-[#073C35] transition-colors cursor-pointer"
                           >
                             Terms & Conditions
@@ -553,9 +553,9 @@ export function Footer() {
                   <Link href="/" className="inline-block">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/nivi-logo.jpeg"
+                      src="/nivi-logo-transparent.png"
                       alt="NiVi"
-                      className="h-11 md:h-13 w-auto object-contain rounded-xl shadow-xs"
+                      className="h-11 md:h-13 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                     />
                   </Link>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -611,7 +611,7 @@ export function Footer() {
                     </h4>
                     <ul className="space-y-1 text-[10.5px] md:text-[11.5px] text-[#221811] font-medium leading-tight">
                       <li><Link href="/about" className="hover:text-[#073C35]">Our Story</Link></li>
-                      <li><button type="button" onClick={() => handleOpenPolicy("disclaimers")} className="hover:text-[#073C35]">Craftsmanship</button></li>
+                      <li><button type="button" onClick={() => handleOpenPolicy("disclaimers")} className="hover:text-[#073C35]">Craft Disclaimers</button></li>
                     </ul>
                   </div>
 
@@ -668,7 +668,7 @@ export function Footer() {
                 <span className="text-[#FAF7F0]/40">|</span>
                 <button
                   type="button"
-                  onClick={() => handleOpenPolicy("shipping")}
+                  onClick={() => handleOpenPolicy("cancellation")}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Terms & Conditions

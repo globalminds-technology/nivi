@@ -23,7 +23,7 @@ export async function GET(
       return new Response(null, {
         status: 404,
         headers: {
-          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Cache-Control": "public, max-age=60, s-maxage=60",
         },
       });
     }
@@ -31,7 +31,7 @@ export async function GET(
     const hasVersion = request.nextUrl.searchParams.has("v");
     const cacheControl = hasVersion
       ? "public, max-age=31536000, immutable"
-      : "no-cache, no-store, must-revalidate";
+      : "public, max-age=3600, s-maxage=3600";
 
     // Stream binary image with dynamic caching headers
     return new Response(Buffer.from(image.data), {
@@ -45,8 +45,9 @@ export async function GET(
   } catch (error) {
     console.error(`[Zoho Image Proxy] Failed to fetch image for item ${itemId}:`, error);
 
+    // Return 404 with short cache instead of 502 Bad Gateway so browser/CDN doesn't crash or break UI
     return new Response(null, {
-      status: 502,
+      status: 404,
       headers: {
         "Cache-Control": "no-store, no-cache, must-revalidate",
       },

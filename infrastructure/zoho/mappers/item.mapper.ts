@@ -81,9 +81,6 @@ export class ZohoItemMapper {
     const v = raw.last_modified_time
       ? new Date(String(raw.last_modified_time)).getTime()
       : undefined;
-    const primaryImageUrl = raw.item_id
-      ? `/api/images/zoho/${raw.item_id}${v && !isNaN(v) ? `?v=${v}` : ""}`
-      : null;
 
     // 1. Gallery images
     const galleryRaw = this.getCustomFieldValue(raw, "gallery_images");
@@ -95,6 +92,19 @@ export class ZohoItemMapper {
         .filter(Boolean);
     } else if (Array.isArray(galleryRaw)) {
       galleryUrls = galleryRaw.map(String).filter(Boolean);
+    }
+
+    // If item has no uploaded primary image in Zoho (image_name is empty/missing) but has gallery URLs,
+    // fallback gracefully to the first gallery image, otherwise use the proxy or null.
+    let primaryImageUrl: string | null = null;
+    if (raw.image_name || raw.image_document_id) {
+      primaryImageUrl = raw.item_id
+        ? `/api/images/zoho/${raw.item_id}${v && !isNaN(v) ? `?v=${v}` : ""}`
+        : null;
+    } else if (galleryUrls.length > 0) {
+      primaryImageUrl = galleryUrls[0];
+    } else if (raw.item_id) {
+      primaryImageUrl = `/api/images/zoho/${raw.item_id}${v && !isNaN(v) ? `?v=${v}` : ""}`;
     }
 
     // 2. Display tags

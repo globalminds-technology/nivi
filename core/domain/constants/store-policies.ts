@@ -132,7 +132,7 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
         paragraphs: [
           "At NiVi, every saree is carefully checked and packed before dispatch.",
           "We request our customers to review the product details, photographs, colour, measurements, and other information carefully before confirming the order.",
-          "Thank you for choosing NiVi - Women with Tradition, Styled for Today",
+          "Thank you for choosing NiVi - Woven with Tradition, Styled for Today.",
         ],
       },
     ],
@@ -140,16 +140,18 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
 
   cancellation: {
     id: "cancellation",
-    title: "Cancellation Policy",
-    badge: "Cancellation Not Allowed",
+    title: "Cancellation Policy & Terms",
+    badge: "Cancellation & Store Terms",
     iconName: "XCircle",
-    summary: "Once an order is confirmed and payment is received, cancellation is not allowed.",
+    summary: "Order terms, payment confirmation, and non-cancellation policy once order is processed.",
     content: [
       {
-        heading: "Cancellation Policy",
+        heading: "Order Cancellation & Terms",
         bulletPoints: [
           { text: "Once an order is confirmed and payment is received, cancellation is not allowed." },
           { text: "Please carefully confirm the product, colour, size, and other details before making payment." },
+          { text: "All orders placed via our website or WhatsApp concierge are bound by NiVi's standard terms of purchase and delivery." },
+          { text: "Prices, offers, and inventory are subject to availability at the time of final confirmation." },
         ],
       },
     ],
@@ -158,9 +160,9 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
   disclaimers: {
     id: "disclaimers",
     title: "Product & Craft Disclaimers",
-    badge: "Handloom & Sungudi",
+    badge: "Handloom, Sungudi & Privacy",
     iconName: "Info",
-    summary: "Handloom silk cotton variations and traditional handmade Sungudi saree craft characteristics.",
+    summary: "Handloom variations, traditional craft characteristics, and customer privacy assurance.",
     content: [
       {
         heading: "HANDLOOM SILK COTTON SAREES – DISCLAIMER",
@@ -193,7 +195,7 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
           {
             type: "info",
             title: "Artisan Craftsmanship",
-            text: "Every handloom saree is unique. Thank you for appreciating and supporting our traditional weavers through NiVi - Women with Tradition, Styled for Today.",
+            text: "Every handloom saree is unique. Thank you for appreciating and supporting our traditional weavers through NiVi - Woven with Tradition, Styled for Today.",
           },
         ],
       },
@@ -222,6 +224,26 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
             type: "success",
             title: "Traditional Heritage",
             text: "Thank you for understanding and appreciating the beauty of traditional handmade Sungudi sarees.",
+          },
+        ],
+      },
+      {
+        heading: "CUSTOMER PRIVACY & DATA PROTECTION",
+        paragraphs: [
+          "At NiVi, your privacy is deeply respected and protected.",
+        ],
+        bulletPoints: [
+          {
+            label: "Order Fulfillment:",
+            text: "Your contact details, delivery address, and phone/WhatsApp number are collected solely to confirm and deliver your order with tracking.",
+          },
+          {
+            label: "Payment Security:",
+            text: "UPI and payment screenshots sent over WhatsApp are used strictly for order authentication and accounting verification.",
+          },
+          {
+            label: "Zero Sharing:",
+            text: "We do not sell, rent, or trade your personal information with any third-party marketing entities.",
           },
         ],
       },

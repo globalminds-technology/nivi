@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Heart, Package, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
@@ -32,10 +33,15 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const [mounted, setMounted] = useState(false);
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { addItem } = useCart();
 
-  const isFavorited = isInWishlist(product.sku);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isFavorited = mounted && isInWishlist(product.sku);
   const isOutOfStock = product.stock <= 0;
 
   const originalPrice = product.priceMinor / 100;
@@ -74,17 +80,25 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="group relative flex flex-col h-full bg-transparent border-0 shadow-none p-0 text-center">
       {/* Media container - Portrait 3:4 aspect ratio matching reference */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#ede7d8]/40 shadow-xs">
-        <Link href={`/products/${product.slug}`} className="block relative w-full">
-          <AspectRatio ratio={3 / 4} className="bg-[#ede7d8]/40">
+      <div className="relative overflow-hidden rounded-2xl bg-[#ede7d8]/40 shadow-xs" suppressHydrationWarning>
+        <Link href={`/products/${product.slug}`} className="block relative w-full" suppressHydrationWarning>
+          <AspectRatio ratio={3 / 4} className="bg-[#ede7d8]/40" suppressHydrationWarning>
             {product.primaryImageUrl ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={product.primaryImageUrl}
-                alt={product.name}
-                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                loading="lazy"
-              />
+              mounted ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={product.primaryImageUrl}
+                  alt={product.name}
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  suppressHydrationWarning
+                />
+              ) : (
+                <div
+                  className="h-full w-full bg-[#ede7d8]/40 transition-transform duration-700 ease-out"
+                  suppressHydrationWarning
+                />
+              )
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-[#ede7d8] text-[#7AA79D]">
                 <Package className="h-8 w-8" />

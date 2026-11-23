@@ -107,9 +107,9 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             <Link href="/admin" className="flex items-center gap-2 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo.jpeg"
+                src="/nivi-logo-transparent.png"
                 alt="NiVi"
-                className="h-9 sm:h-10 w-auto object-contain rounded-xl shadow-xs"
+                className="h-9 sm:h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -130,9 +130,9 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             <Link href="/admin" className="flex items-center gap-2.5 lg:gap-3 shrink-0 group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo.jpeg"
+                src="/nivi-logo-transparent.png"
                 alt="NiVi"
-                className="h-10 lg:h-11 w-auto object-contain rounded-xl shadow-xs transition-transform group-hover:scale-[1.02]"
+                className="h-10 lg:h-11 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -263,9 +263,9 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 <div className="flex items-center gap-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/nivi-logo.jpeg"
+                    src="/nivi-logo-transparent.png"
                     alt="NiVi"
-                    className="h-10 w-auto object-contain rounded-xl shadow-xs"
+                    className="h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                   />
                   <div className="flex flex-col text-left">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

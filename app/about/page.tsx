@@ -26,11 +26,11 @@ export default function AboutPage() {
 
             {/* ── 1. MASTHEAD / HEADER (Regal & Visually Appealing) ── */}
             <div className="space-y-2.5 sm:space-y-3">
-              {/* Traditional Eyebrow */}
+              {/* Traditional Eyebrow / Brand Tagline */}
               <div className="flex items-center justify-center gap-3">
                 <span className="h-px w-8 sm:w-16 bg-[#8C6D37]/45" />
-                <span className="text-[11px] sm:text-xs font-serif font-bold tracking-[0.28em] text-[#694208] uppercase">
-                  Weaving Elegance · Celebrating Tradition
+                <span className="gold-quote text-base sm:text-lg md:text-xl tracking-normal text-[#694208] select-none">
+                  Woven with Tradition, Styled for Today.
                 </span>
                 <span className="h-px w-8 sm:w-16 bg-[#8C6D37]/45" />
               </div>

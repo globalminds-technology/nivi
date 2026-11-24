@@ -18,14 +18,15 @@ export default async function SearchPage() {
 
   let products: StoreProductData[] = [];
   try {
-    const list = await container.listProducts().execute();
+    const list = await container.listProducts().execute({ status: "active" });
     products = list.map((p) => ({
+      id: p.id,
       sku: p.sku,
       name: p.name,
       slug: productSlug(p),
       priceMinor: p.price.minor,
-      primaryImageUrl: p.images.find((img) => img.isPrimary)?.url || p.images[0]?.url || "",
-      category: p.category,
+      primaryImageUrl: p.primaryImageUrl,
+      category: p.category ?? null,
       tags: p.tags,
       stock: p.stock,
       offer: p.offer

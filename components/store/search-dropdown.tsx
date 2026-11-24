@@ -81,65 +81,20 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
 
   return (
     <div ref={containerRef} className="relative">
-      {/* Mobile Search Icon Trigger (md:hidden) */}
+      {/* Mobile Search Icon Trigger (md:hidden) — Navigates to dedicated /search page like Amazon & Flipkart */}
       <div className="md:hidden">
-        {isOpen ? (
-          <div className="flex items-center gap-1.5 h-9 px-3 rounded-full border border-[#B87333]/60 ring-2 ring-[#B87333]/20 bg-white/95 text-neutral-900 w-48 sm:w-56 shadow-sm">
-            <Search className="h-3.5 w-3.5 text-[#056677] shrink-0" />
-            <input
-              ref={inputRef}
-              type="search"
-              name="search_query"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="off"
-              spellCheck="false"
-              data-lpignore="true"
-              data-1p-ignore="true"
-              data-form-type="other"
-              aria-autocomplete="none"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  setIsOpen(false);
-                  const target = query.trim() ? `/collections?q=${encodeURIComponent(query.trim())}` : "/collections";
-                  router.push(target);
-                }
-              }}
-              placeholder="Search..."
-              className="w-full bg-transparent text-xs text-neutral-800 placeholder:text-neutral-400 focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => {
-                setIsOpen(false);
-                setQuery("");
-              }}
-              className="text-neutral-400 hover:text-neutral-700 p-0.5"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setIsOpen(true);
-              setTimeout(() => inputRef.current?.focus(), 50);
-            }}
-            aria-label="Open search"
-            className="h-9 w-9 rounded-full flex items-center justify-center bg-white/70 border border-[#d2c8b5] text-[#023036] hover:bg-white hover:text-[#035354] transition-colors shadow-2xs"
-          >
-            <Search className="h-4 w-4" />
-          </button>
-        )}
+        <Link
+          href="/search"
+          aria-label="Open search page"
+          className="h-10 w-10 rounded-full flex items-center justify-center bg-white/80 border border-[#d2c8b5] text-[#073C35] hover:bg-white hover:text-[#073C35] transition-colors shadow-2xs active:scale-95"
+        >
+          <Search className="h-4.5 w-4.5" />
+        </Link>
       </div>
 
       {/* Desktop Search Bar — responsive width on tablet & desktop, clean and simple */}
       <div
-        className={`hidden md:flex items-center gap-1.5 md:gap-2 h-8.5 sm:h-9 px-2.5 md:px-3 rounded-full border transition-all w-28 md:w-32 lg:w-48 xl:w-60 focus-within:w-40 md:focus-within:w-44 lg:focus-within:w-56 xl:focus-within:w-64 ${
+        className={`hidden md:flex items-center gap-2 h-9 sm:h-10 px-3 md:px-3.5 rounded-full border transition-all w-36 md:w-44 lg:w-64 xl:w-80 focus-within:w-48 md:focus-within:w-56 lg:focus-within:w-72 xl:focus-within:w-96 ${
           isOpen
             ? "bg-white border-[#056677] ring-2 ring-[#056677]/15 shadow-sm text-neutral-900"
             : "bg-white/70 border-[#d2c8b5] text-[#023036] hover:border-[#056677]/40 hover:bg-white shadow-2xs"

@@ -12,7 +12,7 @@ export const instant = false;
 
 export const metadata: Metadata = {
   title: "Checkout — Nivi Sarees",
-  description: "Secure checkout for your handcrafted sarees and heritage textiles. Free insured domestic delivery.",
+  description: "Secure checkout for your handcrafted sarees and heritage textiles.",
   robots: {
     index: false,
     follow: false,
@@ -36,14 +36,14 @@ export default async function CheckoutPage() {
       tags: p.tags,
       offer: p.offer
         ? {
-            active: p.offer.active,
-            type: p.offer.type,
-            value:
-              p.offer.type === "percent"
-                ? p.offer.percent
-                : Money.toMajor(p.offer.amount),
-            label: p.offer.label,
-          }
+          active: p.offer.active,
+          type: p.offer.type,
+          value:
+            p.offer.type === "percent"
+              ? p.offer.percent
+              : Money.toMajor(p.offer.amount),
+          label: p.offer.label,
+        }
         : null,
     }));
   } catch (err: unknown) {

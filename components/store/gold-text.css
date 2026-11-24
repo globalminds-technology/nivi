@@ -7,11 +7,12 @@
 
 .gold-text {
   font-size: clamp(1.75rem, 5.5vw, 2.15rem); /* Refined heading size for mobile view */
-  line-height: 1.15;
+  line-height: 1.45; /* Generous line-height so tall cursive ascenders & swashes are never clipped */
   margin: 0;
-  padding: 0.04em 0.12em; /* stops script swashes from clipping */
+  padding: 0.25em 0.2em; /* Generous top/bottom/side padding so flourishes & top loops of U and A never get sliced */
   letter-spacing: normal !important; /* CRITICAL: Prevents breaking space between cursive script letters */
   word-spacing: 0.15em;
+  overflow: visible;
 
   /* Deep antique gold: dark amber → bright highlight → dark amber */
   background: linear-gradient(

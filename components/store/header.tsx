@@ -87,7 +87,7 @@ export function Header({ products = [], categories }: HeaderProps) {
           background: "linear-gradient(180deg, rgba(255, 252, 245, 0.98) 0%, rgba(249, 244, 235, 0.96) 60%, rgba(228, 221, 205, 0.94) 100%)",
         }}
       >
-        <div className="container mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 h-20 sm:h-22 lg:h-24 flex items-center justify-between gap-4 lg:gap-8">
           {/* MOBILE ONLY: Hamburger Menu & Logo */}
           <div className="flex md:hidden items-center gap-2.5">
             <Button
@@ -100,19 +100,19 @@ export function Header({ products = [], categories }: HeaderProps) {
               <Menu className="h-5 w-5" />
             </Button>
 
-            <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <Link href="/" className="flex items-center gap-2.5 shrink-0 py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/nivi-logo-transparent.png"
                 alt="NiVi"
-                className="h-11 sm:h-12 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                className="h-14 sm:h-16 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/nivi-wordmark.png"
                   alt="NiVi"
-                  className="h-7 sm:h-8 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  className="h-8 sm:h-9 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
                 <span className="hidden sm:inline-block gold-quote text-[0.88rem] leading-tight select-none mt-0.5">
                   Woven with Tradition, Styled for Today.
@@ -122,23 +122,23 @@ export function Header({ products = [], categories }: HeaderProps) {
           </div>
 
           {/* DESKTOP ONLY: Logo & Navigation Links (Responsive for Tablet & Desktop) */}
-          <div className="hidden md:flex items-center gap-3 md:gap-4 lg:gap-6 xl:gap-9 min-w-0">
-            <Link href="/" className="flex items-center gap-2 md:gap-2.5 lg:gap-3.5 shrink-0">
+          <div className="hidden md:flex items-center gap-4 lg:gap-8 xl:gap-12 min-w-0">
+            <Link href="/" className="flex items-center gap-3 lg:gap-4 shrink-0 py-1 group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/nivi-logo-transparent.png"
                 alt="NiVi"
-                className="h-10 md:h-11 lg:h-13 xl:h-15 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                className="h-16 lg:h-18 xl:h-20 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/nivi-wordmark.png"
                   alt="NiVi"
-                  className="h-6.5 md:h-7 lg:h-8.5 xl:h-9.5 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  className="h-8 lg:h-9.5 xl:h-11 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
                 <div className="hidden xl:block">
-                  <span className="gold-quote text-[0.92rem] lg:text-[1.05rem] leading-tight select-none mt-0.5">
+                  <span className="gold-quote text-[0.95rem] lg:text-[1.08rem] leading-tight select-none mt-0.5">
                     Woven with Tradition, Styled for Today.
                   </span>
                 </div>
@@ -146,7 +146,7 @@ export function Header({ products = [], categories }: HeaderProps) {
             </Link>
 
             {/* Desktop Center Navigation */}
-            <nav className="flex items-center gap-2 md:gap-3 lg:gap-5 xl:gap-8 shrink-0">
+            <nav className="flex items-center gap-4 lg:gap-6 xl:gap-8 shrink-0">
               {navItems.map((item) => {
                 const isActive = item.href === "/"
                   ? pathname === "/"
@@ -156,7 +156,7 @@ export function Header({ products = [], categories }: HeaderProps) {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`text-[11.5px] md:text-[12px] lg:text-[13px] xl:text-[14px] font-medium tracking-wide transition-all duration-200 relative py-1 shrink-0 whitespace-nowrap ${isActive
+                    className={`text-[13px] lg:text-[14px] xl:text-[15px] font-medium tracking-wide transition-all duration-200 relative py-1.5 shrink-0 whitespace-nowrap ${isActive
                       ? "text-[#073C35] font-semibold"
                       : "text-[#30251F]/80 hover:text-[#073C35]"
                       }`}
@@ -172,12 +172,12 @@ export function Header({ products = [], categories }: HeaderProps) {
           </div>
 
           {/* RIGHT ACTIONS: Search Dropdown + Wishlist + Account + Cart Bag */}
-          <div className="flex items-center gap-1.5 md:gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
             {/* Search Dropdown / Trigger (Hidden on checkout to prevent distractions & autofill collisions) */}
             {!isCheckout && <SearchDropdown products={products} />}
 
             {/* DESKTOP ONLY: Wishlist and Cart Bag */}
-            <div className="hidden md:flex items-center gap-1 md:gap-1.5 lg:gap-2.5">
+            <div className="hidden md:flex items-center gap-2 lg:gap-3">
               <Link
                 href="/wishlist"
                 aria-label="Wishlist"
@@ -185,12 +185,12 @@ export function Header({ products = [], categories }: HeaderProps) {
                   variant: "ghost",
                   size: "icon-sm",
                   className:
-                    "relative text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/8 rounded-full h-8 w-8 md:h-8.5 md:w-8.5",
+                    "relative text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/8 rounded-full h-9 w-9 lg:h-10 lg:w-10",
                 })}
               >
-                <Heart className="h-4 w-4 md:h-4.5 md:w-4.5" />
+                <Heart className="h-4.5 w-4.5 lg:h-5 lg:w-5" />
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-1 -right-1 h-3.5 w-3.5 md:h-4 md:w-4 rounded-full bg-[#DCAEB6] text-[#30251F] font-mono text-[8.5px] md:text-[9px] flex items-center justify-center font-bold shadow-xs">
+                  <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-[#DCAEB6] text-[#30251F] font-mono text-[9px] flex items-center justify-center font-bold shadow-xs">
                     {wishlistCount}
                   </span>
                 )}
@@ -201,9 +201,9 @@ export function Header({ products = [], categories }: HeaderProps) {
                 size="icon-sm"
                 onClick={() => setCartOpen(true)}
                 aria-label="Shopping Cart"
-                className="relative text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/8 rounded-full"
+                className="relative text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/8 rounded-full h-9 w-9 lg:h-10 lg:w-10"
               >
-                <ShoppingBag className="h-4.5 w-4.5" />
+                <ShoppingBag className="h-4.5 w-4.5 lg:h-5 lg:w-5" />
                 {cartCount > 0 && (
                   <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-[#073C35] text-white font-mono text-[9px] flex items-center justify-center font-bold shadow-xs">
                     {cartCount}

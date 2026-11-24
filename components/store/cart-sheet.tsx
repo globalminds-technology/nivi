@@ -237,8 +237,7 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
                   ₹{(subtotalMinor / 100).toLocaleString("en-IN")}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-[#6B5A4A] pt-0.5">
-                <span>Free Insured Shipping</span>
+              <div className="flex items-center justify-end text-[11px] text-[#6B5A4A] pt-0.5">
                 <span className="text-[#073C35] font-semibold">Across India</span>
               </div>
             </div>

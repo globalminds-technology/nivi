@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#E4DDCD] text-[#221811] selection:bg-[#073C35]/15 selection:text-[#073C35] antialiased">
+    <div className="min-h-screen flex flex-col bg-[#E4DDCD] text-[#4A2E18] selection:bg-[#073C35]/15 selection:text-[#073C35] antialiased">
       {/* ── STORE HEADER ── */}
       <Header />
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
           <div className="space-y-10 sm:space-y-12 text-center">
 
             {/* ── 1. MASTHEAD / HEADER (Regal & Visually Appealing) ── */}
-            <div className="space-y-2.5 sm:space-y-3">
+            <div className="space-y-1 sm:space-y-1.5">
               {/* Traditional Eyebrow / Brand Tagline */}
               <div className="flex items-center justify-center gap-3">
                 <span className="h-px w-8 sm:w-16 bg-[#8C6D37]/45" />
@@ -36,7 +36,7 @@ export default function AboutPage() {
               </div>
 
               {/* Bold Script Title */}
-              <div className="pt-0.5">
+              <div className="-mt-1 sm:-mt-1.5">
                 <GoldText className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl block font-bold drop-shadow-sm">
                   About Us
                 </GoldText>
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
             {/* ── 2. STANZA 1: ORIGIN & FRIENDSHIP (Bold Serif Typography) ── */}
             <div className="max-w-2xl mx-auto">
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#1E1611] font-bold leading-[1.3] tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#4A2E18] font-bold leading-[1.3] tracking-tight">
                 NiVi is a celebration of timeless Indian elegance, born from a cherished friendship and a shared love for the art of the saree.
               </h2>
             </div>
@@ -75,7 +75,7 @@ export default function AboutPage() {
               </div>
 
               {/* Story Narrative with Signature Heading Tone */}
-              <p className="font-serif text-base sm:text-lg md:text-xl text-[#2A1D15] font-bold leading-relaxed pt-1">
+              <p className="font-serif text-base sm:text-lg md:text-xl text-[#5C381E] font-bold leading-relaxed pt-1">
                 Our name reflects the bond of its founders—
                 <span className="text-[#996515] font-extrabold italic mx-1">
                   “Ni” for Nirmala
@@ -93,10 +93,10 @@ export default function AboutPage() {
 
             {/* ── 4. STANZA 2: CURATION & CRAFTSMANSHIP (Bold & Elegant) ── */}
             <div className="max-w-2xl mx-auto space-y-3.5">
-              <h3 className="font-serif text-xl sm:text-2xl md:text-3xl text-[#1E1611] font-bold leading-snug">
+              <h3 className="font-serif text-xl sm:text-2xl md:text-3xl text-[#4A2E18] font-bold leading-snug">
                 At NiVi, we curate sarees that unite centuries-old heritage, impeccable handloom craftsmanship, and modern grace.
               </h3>
-              <p className="font-serif text-base sm:text-lg text-[#3A2D23] font-bold leading-relaxed">
+              <p className="font-serif text-base sm:text-lg text-[#5C381E] font-bold leading-relaxed">
                 From pure Kanchipuram silks and ornate Banarasi zari to breathable Sungudi cottons and featherlight festive drapes, every saree is thoughtfully handpicked to ensure every woman feels confident, poised, and radiant.
               </p>
             </div>
@@ -107,10 +107,10 @@ export default function AboutPage() {
             {/* ── 5. FOUNDERS' ADDRESSES: PERAIYUR & MARAIMALAINAGAR (Clean, No Repetition) ── */}
             <div className="max-w-2xl mx-auto space-y-5">
               <div className="text-center space-y-1">
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1611]">
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A2E18]">
                   Our Roots Across Tamil Nadu
                 </h3>
-                <p className="font-serif text-base sm:text-lg text-[#3A2D23] font-bold max-w-xl mx-auto leading-relaxed">
+                <p className="font-serif text-base sm:text-lg text-[#5C381E] font-bold max-w-xl mx-auto leading-relaxed">
                   Proudly rooted in Tamil Nadu, bridging heritage weaving clusters with doorstep delivery across India.
                 </p>
               </div>
@@ -125,10 +125,10 @@ export default function AboutPage() {
                         <MapPin className="h-4 w-4 text-[#996515]" />
                       </div>
                       <div className="space-y-1">
-                        <h4 className="font-serif text-lg sm:text-xl font-bold text-[#1E1611] leading-tight">
+                        <h4 className="font-serif text-lg sm:text-xl font-bold text-[#4A2E18] leading-tight">
                           Peraiyur
                         </h4>
-                        <p className="text-sm text-[#2A1D15] font-serif font-bold leading-relaxed">
+                        <p className="text-sm text-[#5C381E] font-serif font-bold leading-relaxed">
                           Madurai District, Tamil Nadu, India.
                         </p>
                       </div>
@@ -142,10 +142,10 @@ export default function AboutPage() {
                         <MapPin className="h-4 w-4 text-[#996515]" />
                       </div>
                       <div className="space-y-1">
-                        <h4 className="font-serif text-lg sm:text-xl font-bold text-[#1E1611] leading-tight">
+                        <h4 className="font-serif text-lg sm:text-xl font-bold text-[#4A2E18] leading-tight">
                           Maraimalainagar
                         </h4>
-                        <p className="text-sm text-[#2A1D15] font-serif font-bold leading-relaxed">
+                        <p className="text-sm text-[#5C381E] font-serif font-bold leading-relaxed">
                           Chengalpattu District, Tamil Nadu, India.
                         </p>
                       </div>
@@ -161,10 +161,10 @@ export default function AboutPage() {
             {/* ── 6. CONTACT US DIRECTLY (Clean, Normal Number Styling) ── */}
             <div className="space-y-4 max-w-2xl mx-auto">
               <div className="space-y-1">
-                <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#1E1611]">
+                <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#4A2E18]">
                   Contact Us Directly
                 </h4>
-                <p className="font-serif text-base sm:text-lg text-[#3A2D23] font-bold leading-relaxed">
+                <p className="font-serif text-base sm:text-lg text-[#5C381E] font-bold leading-relaxed">
                   Connect with us for personalized saree recommendations, styling advice &amp; orders.
                 </p>
               </div>

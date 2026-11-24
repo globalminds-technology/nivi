@@ -109,14 +109,14 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
               <img
                 src="/nivi-logo-transparent.png"
                 alt="NiVi"
-                className="h-9 sm:h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                className="h-11 sm:h-12 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/nivi-wordmark.png"
                   alt="NiVi"
-                  className="h-5 sm:h-6 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  className="h-6 sm:h-7 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
                 <span className="hidden sm:inline-block gold-quote text-[0.76rem] leading-none select-none">
                   Woven with Tradition, Styled for Today.
@@ -132,14 +132,14 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
               <img
                 src="/nivi-logo-transparent.png"
                 alt="NiVi"
-                className="h-10 lg:h-11 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
+                className="h-12 lg:h-13 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/nivi-wordmark.png"
                   alt="NiVi"
-                  className="h-6 lg:h-7 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  className="h-7 lg:h-8 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
                 <div>
                   <span className="gold-quote text-[0.84rem] xl:text-[0.92rem] leading-tight select-none mt-0.5">

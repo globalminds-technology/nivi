@@ -91,7 +91,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             "linear-gradient(180deg, rgba(255, 252, 245, 0.98) 0%, rgba(249, 244, 235, 0.96) 60%, rgba(228, 221, 205, 0.94) 100%)",
         }}
       >
-        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 lg:gap-4">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-22 lg:h-24 flex items-center justify-between gap-3 lg:gap-6">
           {/* MOBILE/TABLET ONLY: Hamburger & Logo (< 1024px) */}
           <div className="flex lg:hidden items-center gap-2.5">
             <Button
@@ -104,21 +104,21 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
               <Menu className="h-5 w-5" />
             </Button>
 
-            <Link href="/admin" className="flex items-center gap-2 shrink-0">
+            <Link href="/admin" className="flex items-center gap-2.5 shrink-0 py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo-transparent.png"
+                src="/nivi-logo-transparent.png?v=2"
                 alt="NiVi"
-                className="h-11 sm:h-12 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                className="h-14 sm:h-16 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/nivi-wordmark.png"
+                  src="/nivi-wordmark.png?v=2"
                   alt="NiVi"
-                  className="h-6 sm:h-7 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  className="h-8 sm:h-9 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
-                <span className="hidden sm:inline-block gold-quote text-[0.76rem] leading-none select-none">
+                <span className="hidden sm:inline-block gold-quote text-[0.88rem] leading-none select-none mt-0.5">
                   Woven with Tradition, Styled for Today.
                 </span>
               </div>
@@ -126,23 +126,23 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
           </div>
 
           {/* DESKTOP (>= 1024px): Dual Logo + Tagline + Navigation */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-5 min-w-0">
-            <Link href="/admin" className="flex items-center gap-2.5 lg:gap-3 shrink-0 group">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8 min-w-0">
+            <Link href="/admin" className="flex items-center gap-3 lg:gap-4 shrink-0 group py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo-transparent.png"
+                src="/nivi-logo-transparent.png?v=2"
                 alt="NiVi"
-                className="h-12 lg:h-13 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
+                className="h-16 lg:h-18 xl:h-20 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/nivi-wordmark.png"
+                  src="/nivi-wordmark.png?v=2"
                   alt="NiVi"
-                  className="h-7 lg:h-8 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  className="h-8 lg:h-9.5 xl:h-11 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
                 <div>
-                  <span className="gold-quote text-[0.84rem] xl:text-[0.92rem] leading-tight select-none mt-0.5">
+                  <span className="gold-quote text-[0.95rem] lg:text-[1.08rem] leading-tight select-none mt-0.5">
                    Woven with Tradition, Styled for Today.
                   </span>
                 </div>
@@ -263,14 +263,14 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 <div className="flex items-center gap-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/nivi-logo-transparent.png"
+                    src="/nivi-logo-transparent.png?v=2"
                     alt="NiVi"
                     className="h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                   />
                   <div className="flex flex-col text-left">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/nivi-wordmark.png"
+                      src="/nivi-wordmark.png?v=2"
                       alt="NiVi"
                       className="h-6 w-auto object-contain"
                     />

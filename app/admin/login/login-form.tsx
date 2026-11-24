@@ -24,23 +24,14 @@ export function LoginForm() {
       <div className="h-1.5 w-full bg-gradient-to-r from-[#073C35] via-[#C9A45C] to-[#073C35]" />
 
       <CardHeader className="space-y-3 text-center pt-8 pb-5 px-6">
-        {/* Dual Brand Logo */}
-        <div className="flex flex-col items-center justify-center space-y-2">
+        {/* Brand Logo */}
+        <div className="flex flex-col items-center justify-center pt-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/nivi-logo-transparent.png"
-            alt="NiVi Emblem"
-            className="h-16 w-auto object-contain select-none pointer-events-none drop-shadow-md"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/nivi-wordmark.png"
+            src="/nivi-logo-transparent.png?v=2"
             alt="NiVi"
-            className="h-8 w-auto object-contain select-none pointer-events-none drop-shadow-xs"
+            className="h-28 sm:h-32 w-auto object-contain select-none pointer-events-none drop-shadow-md"
           />
-          <span className="gold-quote text-[1.05rem] leading-tight select-none pt-0.5">
-            Woven with Tradition, Styled for Today.
-          </span>
         </div>
 
         <div className="pt-2">

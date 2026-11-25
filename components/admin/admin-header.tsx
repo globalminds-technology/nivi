@@ -92,17 +92,16 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
         }}
       >
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-22 lg:h-24 flex items-center justify-between gap-3 lg:gap-6">
-          {/* MOBILE/TABLET ONLY: Hamburger & Logo (< 1024px) */}
-          <div className="flex lg:hidden items-center gap-2.5">
-            <Button
-              variant="ghost"
-              size="icon-sm"
+          {/* MOBILE/TABLET ONLY: Hamburger & Logo (< 1280px / xl) */}
+          <div className="flex xl:hidden items-center gap-2.5">
+            <button
+              type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open Navigation Menu"
-              className="text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/8 rounded-lg -ml-1"
+              className="h-10 w-10 flex items-center justify-center text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/10 active:bg-[#073C35]/15 rounded-xl -ml-1 transition-colors cursor-pointer select-none touch-manipulation"
             >
-              <Menu className="h-5 w-5" />
-            </Button>
+              <Menu className="h-6 w-6 stroke-[2.2px]" />
+            </button>
 
             <Link href="/admin" className="flex items-center gap-2.5 shrink-0 py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -125,32 +124,32 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             </Link>
           </div>
 
-          {/* DESKTOP (>= 1024px): Dual Logo + Tagline + Navigation */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-8 min-w-0">
-            <Link href="/admin" className="flex items-center gap-3 lg:gap-4 shrink-0 group py-1">
+          {/* DESKTOP (>= 1280px / xl): Dual Logo + Tagline + Navigation */}
+          <div className="hidden xl:flex items-center gap-4 2xl:gap-8 min-w-0">
+            <Link href="/admin" className="flex items-center gap-3 shrink-0 group py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/nivi-logo-transparent.png?v=2"
                 alt="NiVi"
-                className="h-16 lg:h-18 xl:h-20 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
+                className="h-14 xl:h-16 2xl:h-18 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
               <div className="flex flex-col text-left justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/nivi-wordmark.png?v=2"
                   alt="NiVi"
-                  className="h-8 lg:h-9.5 xl:h-11 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  className="h-7.5 xl:h-8.5 2xl:h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
                 <div>
-                  <span className="gold-quote text-[0.95rem] lg:text-[1.08rem] leading-tight select-none mt-0.5">
-                   Woven with Tradition, Styled for Today.
+                  <span className="gold-quote text-[0.85rem] xl:text-[0.95rem] 2xl:text-[1.05rem] leading-tight select-none mt-0.5 whitespace-nowrap">
+                    Woven with Tradition, Styled for Today.
                   </span>
                 </div>
               </div>
             </Link>
 
-            {/* Desktop Navigation: 4 Section Tabs */}
-            <nav className="flex items-center gap-1 xl:gap-2 shrink-0">
+            {/* Desktop Navigation: 5 Section Tabs */}
+            <nav className="flex items-center gap-1 2xl:gap-1.5 shrink-0">
               {desktopNavItems.map((item) => {
                 const active = isNavActive(item.href, item.exact);
                 const Icon = item.icon;
@@ -158,13 +157,13 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-medium tracking-wide transition-all duration-200 relative shrink-0 whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs 2xl:text-[13px] font-medium tracking-wide transition-all duration-200 relative shrink-0 whitespace-nowrap ${
                       active
                         ? "text-[#073C35] bg-[#073C35]/8 font-semibold"
                         : "text-[#30251F]/75 hover:text-[#073C35] hover:bg-[#073C35]/5"
                     }`}
                   >
-                    <Icon className={`h-3.5 w-3.5 xl:h-4 xl:w-4 ${active ? "text-[#073C35]" : "text-[#30251F]/60"}`} />
+                    <Icon className={`h-3.5 w-3.5 2xl:h-4 2xl:w-4 ${active ? "text-[#073C35]" : "text-[#30251F]/60"}`} />
                     <span>{item.label}</span>
                     {active && (
                       <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#073C35] rounded-full" />
@@ -240,9 +239,9 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
         </div>
       </header>
 
-      {/* MOBILE DRAWER (< 1024px) */}
+      {/* MOBILE DRAWER (< 1280px / xl) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 xl:hidden flex">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-[#073C35]/40 backdrop-blur-xs transition-opacity animate-in fade-in-50"

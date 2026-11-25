@@ -81,8 +81,8 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
 
   return (
     <div ref={containerRef} className="relative">
-      {/* Mobile Search Icon Trigger (md:hidden) — Navigates to dedicated /search page like Amazon & Flipkart */}
-      <div className="md:hidden">
+      {/* Mobile & Tablet Search Icon Trigger (< 1024px) — Navigates to dedicated /search page */}
+      <div className="lg:hidden">
         <Link
           href="/search"
           aria-label="Open search page"
@@ -92,9 +92,9 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
         </Link>
       </div>
 
-      {/* Desktop Search Bar — responsive width on tablet & desktop, clean and simple */}
+      {/* Desktop Search Bar (>= 1024px) */}
       <div
-        className={`hidden md:flex items-center gap-2 h-9 sm:h-10 px-3 md:px-3.5 rounded-full border transition-all w-36 md:w-44 lg:w-64 xl:w-80 focus-within:w-48 md:focus-within:w-56 lg:focus-within:w-72 xl:focus-within:w-96 ${
+        className={`hidden lg:flex items-center gap-2 h-9 sm:h-10 px-3.5 rounded-full border transition-all lg:w-48 xl:w-72 focus-within:lg:w-64 focus-within:xl:w-80 ${
           isOpen
             ? "bg-white border-[#056677] ring-2 ring-[#056677]/15 shadow-sm text-neutral-900"
             : "bg-white/70 border-[#d2c8b5] text-[#023036] hover:border-[#056677]/40 hover:bg-white shadow-2xs"

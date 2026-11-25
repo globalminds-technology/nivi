@@ -26,7 +26,7 @@ export class ZohoProductRepository implements ProductRepository {
   private static readonly detailCache = new Map<string, { product: Product; timestamp: number }>();
   private static readonly listCache = new Map<string, { products: readonly Product[]; timestamp: number }>();
 
-  constructor(private readonly http: ZohoHttpClient) {}
+  constructor(private readonly http: ZohoHttpClient) { }
 
   public clearMemoryCache(): void {
     ZohoProductRepository.detailCache.clear();
@@ -71,20 +71,41 @@ export class ZohoProductRepository implements ProductRepository {
       return true;
     });
 
-    const mapItem = (raw: ZohoItemRaw): Product => {
+    const mapItem = async (raw: ZohoItemRaw): Promise<Product> => {
       // Check in-memory detail cache first
       const cached = ZohoProductRepository.detailCache.get(raw.item_id);
       if (cached && Date.now() - cached.timestamp < ZohoProductRepository.DETAIL_CACHE_TTL_MS) {
         return cached.product;
       }
 
-      // Map item directly from the list response (avoids N extra HTTP calls to Zoho)
-      const prod = ZohoItemMapper.toDomain(raw, config.ZOHO_API_DOMAIN, config.ZOHO_ORG_ID || "");
-      ZohoProductRepository.detailCache.set(raw.item_id, { product: prod, timestamp: Date.now() });
-      return prod;
+      // If summary already has custom_fields, map directly
+      if (raw.custom_fields && raw.custom_fields.length > 0) {
+        const prod = ZohoItemMapper.toDomain(raw, config.ZOHO_API_DOMAIN, config.ZOHO_ORG_ID || "");
+        ZohoProductRepository.detailCache.set(raw.item_id, { product: prod, timestamp: Date.now() });
+        return prod;
+      }
+
+      // Fetch full item detail to ensure custom_fields (tags, gallery, offer) are loaded
+      try {
+        const detailed = await this.getById(raw.item_id);
+        if (detailed) return detailed;
+      } catch {
+        // fallback to summary item
+      }
+      return ZohoItemMapper.toDomain(raw, config.ZOHO_API_DOMAIN, config.ZOHO_ORG_ID || "");
     };
 
-    const productsArray: Product[] = items.map(mapItem);
+    // Concurrency pool (max 5 simultaneous detail fetches to avoid Zoho rate limits)
+    const productsArray: Product[] = new Array(items.length);
+    let currentIndex = 0;
+    const workerCount = Math.min(5, items.length);
+    const workers = Array.from({ length: workerCount }, async () => {
+      while (currentIndex < items.length) {
+        const i = currentIndex++;
+        productsArray[i] = await mapItem(items[i]);
+      }
+    });
+    await Promise.all(workers);
     let products: Product[] = productsArray;
 
     if (filter?.status) {
@@ -356,8 +377,8 @@ export class ZohoProductRepository implements ProductRepository {
       ext === "png"
         ? "image/png"
         : ext === "webp"
-        ? "image/webp"
-        : "image/jpeg";
+          ? "image/webp"
+          : "image/jpeg";
 
     const blob =
       imageBlob instanceof Blob

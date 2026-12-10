@@ -476,36 +476,41 @@ export function Footer() {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between gap-1 text-[10px] text-[#221811] font-medium">
-                        <a href="mailto:connect@brandnivi.com" className="hover:text-[#073C35] transition-colors truncate">
-                          connect@brandnivi.com
-                        </a>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <a href="tel:+919150992863" className="hover:text-[#073C35] transition-colors">
-                            +91 91509 92863
+                      <div className="space-y-1.5 pt-1 text-[10px] text-[#221811] font-medium">
+                        {/* Email & Phone Contact Row */}
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <a href="mailto:connect@brandnivi.com" className="hover:text-[#073C35] transition-colors truncate max-w-[170px]">
+                            connect@brandnivi.com
                           </a>
-                          <div className="inline-flex items-center gap-1">
-                            <a
-                              href="https://wa.me/919150992863?text=Hello%20NiVi%2C%20I%20have%20an%20inquiry%20about%20your%20handcrafted%20sarees."
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="h-4.5 w-4.5 rounded-full border border-[#221811]/60 bg-[#FFFCF5]/90 text-[#221811] hover:bg-[#073C35] hover:text-[#FAF7F0] hover:border-[#073C35] transition-all flex items-center justify-center shadow-xs cursor-pointer"
-                              title="Chat on WhatsApp"
-                              aria-label="Chat on WhatsApp"
-                            >
-                              <WhatsAppIcon className="h-2.5 w-2.5" />
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <a href="tel:+919150992863" className="hover:text-[#073C35] transition-colors whitespace-nowrap">
+                              +91 91509 92863
                             </a>
-                            <a
-                              href="tel:+919150992863"
-                              className="h-4.5 w-4.5 rounded-full border border-[#221811]/60 bg-[#FFFCF5]/90 text-[#221811] hover:bg-[#073C35] hover:text-[#FAF7F0] hover:border-[#073C35] transition-all flex items-center justify-center shadow-xs cursor-pointer"
-                              title="Call Customer Care"
-                              aria-label="Call Customer Care"
-                            >
-                              <PhoneIcon className="h-2.5 w-2.5" />
-                            </a>
+                            <div className="inline-flex items-center gap-1">
+                              <a
+                                href="https://wa.me/919150992863?text=Hello%20NiVi%2C%20I%20have%20an%20inquiry%20about%20your%20handcrafted%20sarees."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="h-4.5 w-4.5 rounded-full border border-[#221811]/60 bg-[#FFFCF5]/90 text-[#221811] hover:bg-[#073C35] hover:text-[#FAF7F0] hover:border-[#073C35] transition-all flex items-center justify-center shadow-xs cursor-pointer"
+                                title="Chat on WhatsApp"
+                                aria-label="Chat on WhatsApp"
+                              >
+                                <WhatsAppIcon className="h-2.5 w-2.5" />
+                              </a>
+                              <a
+                                href="tel:+919150992863"
+                                className="h-4.5 w-4.5 rounded-full border border-[#221811]/60 bg-[#FFFCF5]/90 text-[#221811] hover:bg-[#073C35] hover:text-[#FAF7F0] hover:border-[#073C35] transition-all flex items-center justify-center shadow-xs cursor-pointer"
+                                title="Call Customer Care"
+                                aria-label="Call Customer Care"
+                              >
+                                <PhoneIcon className="h-2.5 w-2.5" />
+                              </a>
+                            </div>
                           </div>
                         </div>
-                        <div className="flex flex-col items-center justify-center gap-1 text-[10px] text-[#221811]/90 font-medium pt-1">
+
+                        {/* Location Row */}
+                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9px] text-[#221811]/90 pt-1 border-t border-[#8A5A12]/15">
                           <div className="flex items-center gap-1">
                             <MapPin className="h-2.5 w-2.5 text-[#073C35] shrink-0" />
                             <span>Peraiyur, Madurai</span>
@@ -514,7 +519,7 @@ export function Footer() {
                             <MapPin className="h-2.5 w-2.5 text-[#073C35] shrink-0" />
                             <span>Maraimalainagar, Chennai</span>
                           </div>
-                          <span className="text-[9px] text-[#694208]">Tamil Nadu, India</span>
+                          <span className="text-[8.5px] text-[#694208] w-full text-center sm:w-auto">Tamil Nadu, India</span>
                         </div>
                       </div>
 

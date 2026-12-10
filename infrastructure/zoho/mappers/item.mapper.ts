@@ -354,24 +354,24 @@ export class ZohoItemMapper {
         customFields.push({
           api_name: "cf_occasion",
           value: Array.isArray(props.attributes.occasion)
-            ? props.attributes.occasion.join(", ")
-            : String(props.attributes.occasion),
+            ? props.attributes.occasion
+            : [String(props.attributes.occasion)],
         });
       }
       if (props.attributes.style && props.attributes.style.length > 0) {
         customFields.push({
           api_name: "cf_style_preference",
           value: Array.isArray(props.attributes.style)
-            ? props.attributes.style.join(", ")
-            : String(props.attributes.style),
+            ? props.attributes.style
+            : [String(props.attributes.style)],
         });
       }
       if (props.attributes.comfort && props.attributes.comfort.length > 0) {
         customFields.push({
           api_name: "cf_comfort_feel",
           value: Array.isArray(props.attributes.comfort)
-            ? props.attributes.comfort.join(", ")
-            : String(props.attributes.comfort),
+            ? props.attributes.comfort
+            : [String(props.attributes.comfort)],
         });
       }
       if (props.attributes.border) {

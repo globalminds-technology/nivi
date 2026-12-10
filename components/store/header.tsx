@@ -87,18 +87,17 @@ export function Header({ products = [], categories }: HeaderProps) {
           background: "linear-gradient(180deg, rgba(255, 252, 245, 0.98) 0%, rgba(249, 244, 235, 0.96) 60%, rgba(228, 221, 205, 0.94) 100%)",
         }}
       >
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 h-20 sm:h-22 lg:h-24 flex items-center justify-between gap-4 lg:gap-8">
-          {/* MOBILE ONLY: Hamburger Menu & Logo */}
-          <div className="flex md:hidden items-center gap-2.5">
-            <Button
-              variant="ghost"
-              size="icon-sm"
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 h-20 sm:h-22 lg:h-24 flex items-center justify-between gap-3 lg:gap-8">
+          {/* MOBILE & TABLET (< 1024px): Hamburger Menu & Full Brand Logo */}
+          <div className="flex lg:hidden items-center gap-2.5">
+            <button
+              type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open Navigation Menu"
-              className="text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/8 rounded-lg -ml-1"
+              className="h-10 w-10 flex items-center justify-center text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/10 active:bg-[#073C35]/15 rounded-xl -ml-1 transition-colors cursor-pointer select-none touch-manipulation"
             >
-              <Menu className="h-5 w-5" />
-            </Button>
+              <Menu className="h-6 w-6 stroke-[2.2px]" />
+            </button>
 
             <Link href="/" className="flex items-center gap-2.5 shrink-0 py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -114,16 +113,16 @@ export function Header({ products = [], categories }: HeaderProps) {
                   alt="NiVi"
                   className="h-8 sm:h-9 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
-                <span className="hidden sm:inline-block gold-quote text-[0.88rem] leading-tight select-none mt-0.5">
+                <span className="gold-quote text-[0.82rem] sm:text-[0.92rem] leading-tight select-none mt-0.5">
                   Woven with Tradition, Styled for Today.
                 </span>
               </div>
             </Link>
           </div>
 
-          {/* DESKTOP ONLY: Logo & Navigation Links (Responsive for Tablet & Desktop) */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-8 xl:gap-12 min-w-0">
-            <Link href="/" className="flex items-center gap-3 lg:gap-4 shrink-0 py-1 group">
+          {/* DESKTOP (>= 1024px): Logo & Navigation Links */}
+          <div className="hidden lg:flex items-center gap-6 xl:gap-10 min-w-0">
+            <Link href="/" className="flex items-center gap-3.5 shrink-0 py-1 group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/nivi-logo-transparent.png"
@@ -135,18 +134,18 @@ export function Header({ products = [], categories }: HeaderProps) {
                 <img
                   src="/nivi-wordmark.png"
                   alt="NiVi"
-                  className="h-8 lg:h-9.5 xl:h-11 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  className="h-8.5 xl:h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                 />
-                <div className="hidden xl:block">
-                  <span className="gold-quote text-[0.95rem] lg:text-[1.08rem] leading-tight select-none mt-0.5">
+                <div className="block">
+                  <span className="gold-quote text-[0.92rem] xl:text-[1.05rem] leading-tight select-none mt-0.5">
                     Woven with Tradition, Styled for Today.
                   </span>
                 </div>
               </div>
             </Link>
 
-            {/* Desktop Center Navigation */}
-            <nav className="flex items-center gap-4 lg:gap-6 xl:gap-8 shrink-0">
+            {/* Center Navigation */}
+            <nav className="flex items-center gap-5 xl:gap-8 shrink-0">
               {navItems.map((item) => {
                 const isActive = item.href === "/"
                   ? pathname === "/"
@@ -156,7 +155,7 @@ export function Header({ products = [], categories }: HeaderProps) {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`text-[13px] lg:text-[14px] xl:text-[15px] font-medium tracking-wide transition-all duration-200 relative py-1.5 shrink-0 whitespace-nowrap ${isActive
+                    className={`text-[13.5px] xl:text-[15px] font-medium tracking-wide transition-all duration-200 relative py-1.5 shrink-0 whitespace-nowrap ${isActive
                       ? "text-[#073C35] font-semibold"
                       : "text-[#30251F]/80 hover:text-[#073C35]"
                       }`}
@@ -171,13 +170,13 @@ export function Header({ products = [], categories }: HeaderProps) {
             </nav>
           </div>
 
-          {/* RIGHT ACTIONS: Search Dropdown + Wishlist + Account + Cart Bag */}
-          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+          {/* RIGHT ACTIONS: Search Dropdown + Wishlist + Cart Bag */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Search Dropdown / Trigger (Hidden on checkout to prevent distractions & autofill collisions) */}
             {!isCheckout && <SearchDropdown products={products} />}
 
-            {/* DESKTOP ONLY: Wishlist and Cart Bag */}
-            <div className="hidden md:flex items-center gap-2 lg:gap-3">
+            {/* Wishlist and Cart Bag (Desktop >= 1024px) */}
+            <div className="hidden lg:flex items-center gap-2 lg:gap-2.5">
               <Link
                 href="/wishlist"
                 aria-label="Wishlist"
@@ -220,7 +219,7 @@ export function Header({ products = [], categories }: HeaderProps) {
           Updated with teal/copper theme
          ======================================================== */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden animate-in fade-in-0 duration-200">
+        <div className="fixed inset-0 z-50 flex lg:hidden animate-in fade-in-0 duration-200">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-xs"
@@ -253,16 +252,16 @@ export function Header({ products = [], categories }: HeaderProps) {
             </div>
 
             {/* Drawer Navigation Links */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
+            <div className="flex-1 overflow-y-auto p-4 space-y-2">
               {/* Flat Navigation Links */}
               <Link
                 href="/collections"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 p-3 rounded-xl bg-[#023036]/5 border border-[#023036]/10 hover:bg-[#023036]/10 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#023036]/5 transition-colors"
               >
                 <LayoutGrid className="h-4.5 w-4.5 text-[#056677]" />
                 <div>
-                  <span className="text-sm font-semibold text-[#023036]">Collections</span>
+                  <span className="text-sm font-medium text-[#023036]">Collections</span>
                   <p className="text-[10px] text-[#3d5a5e] mt-0.5">Explore our complete curated catalog</p>
                 </div>
               </Link>
@@ -298,20 +297,20 @@ export function Header({ products = [], categories }: HeaderProps) {
               <Link
                 href="/quiz"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-3 rounded-xl bg-gradient-to-r from-[#8C6D37]/10 to-[#8C6D37]/5 border border-[#8C6D37]/25 hover:bg-[#8C6D37]/15 transition-colors mb-2"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#023036]/5 transition-colors"
               >
                 <Compass className="h-4 w-4 text-[#8C6D37]" />
-                <span className="text-sm font-semibold text-[#073C35]">Find Your Match</span>
+                <span className="text-sm font-medium text-[#023036]">Find Your Match</span>
               </Link>
 
               {/* Offers */}
               <Link
                 href="/offers"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-3 rounded-xl bg-gradient-to-r from-[#023036]/5 to-[#056677]/10 border border-[#023036]/15 hover:bg-[#023036]/10 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#023036]/5 transition-colors"
               >
                 <Percent className="h-4 w-4 text-[#B87333]" />
-                <span className="text-sm font-semibold text-[#023036]">Special Offers</span>
+                <span className="text-sm font-medium text-[#023036]">Special Offers</span>
               </Link>
             </div>
 

@@ -59,9 +59,7 @@ export default async function AdminProductsPage() {
   } catch (err: unknown) {
     console.error("Failed to load products from Zoho Books:", err);
     errorNotice =
-      err instanceof Error
-        ? err.message
-        : "Failed to connect to Zoho Books API. Check your environment variables.";
+      "We couldn't refresh the product catalog right now. Please refresh the page or click 'Purge & Sync Cache' in a moment. If the issue persists, please contact your administrator.";
   }
 
   // Calculate stats
@@ -90,16 +88,11 @@ export default async function AdminProductsPage() {
       </div>
 
       {errorNotice && (
-        <Alert variant="destructive" className="bg-red-50 border-red-200 text-red-900 rounded-xl">
-          <AlertCircle className="h-4 w-4 text-red-600" />
-          <AlertTitle className="text-sm font-bold">Zoho Books Connection Notice</AlertTitle>
-          <AlertDescription className="space-y-2 text-xs text-red-800">
+        <Alert variant="destructive" className="bg-amber-50 border-amber-200 text-amber-900 rounded-xl">
+          <AlertCircle className="h-4 w-4 text-amber-600" />
+          <AlertTitle className="text-sm font-bold">Catalog Temporarily Unavailable</AlertTitle>
+          <AlertDescription className="text-xs text-amber-800">
             <p>{errorNotice}</p>
-            <p className="opacity-80">
-              Ensure <code className="bg-red-100 px-1 py-0.5 rounded font-mono">ZOHO_CLIENT_ID</code>,{" "}
-              <code className="bg-red-100 px-1 py-0.5 rounded font-mono">ZOHO_CLIENT_SECRET</code>, and{" "}
-              <code className="bg-red-100 px-1 py-0.5 rounded font-mono">ZOHO_REFRESH_TOKEN</code> are configured in your environment.
-            </p>
           </AlertDescription>
         </Alert>
       )}

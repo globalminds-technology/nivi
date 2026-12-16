@@ -104,8 +104,8 @@ const refreshCatalog = lazy(() => {
   (rawProductRepository() as any).clearMemoryCache?.();
   return new RefreshCatalog(rawProductRepository(), cacheInvalidator());
 });
-const listAdminProducts = lazy(() => new ListProducts(cachedProductRepository()));
-const getAdminProductById = lazy(() => new GetProductById(cachedProductRepository()));
+const listAdminProducts = lazy(() => new ListProducts(rawProductRepository()));
+const getAdminProductById = lazy(() => new GetProductById(rawProductRepository()));
 
 // Use Cases — Checkout & Orders
 const quoteCart = lazy(() => new QuoteCart(productRepository(), clock(), { taxInclusive: true }, shippingRepository()));

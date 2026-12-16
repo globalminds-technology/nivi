@@ -57,7 +57,16 @@ export class ZohoProductRepository implements ProductRepository {
       queryParams.filter_by = "Status.All";
     }
 
-    const response = await this.http.get<ZohoItemsListResponse>("items", queryParams);
+    let response: ZohoItemsListResponse;
+    try {
+      response = await this.http.get<ZohoItemsListResponse>("items", queryParams);
+    } catch (err) {
+      if (cachedList) {
+        console.warn("[zoho-repo:list] Zoho request failed; serving stale cached product list.", err);
+        return cachedList.products;
+      }
+      throw err;
+    }
 
     const items = (response.items || []).filter((raw) => {
       const sku = String(raw.sku || "").toUpperCase();

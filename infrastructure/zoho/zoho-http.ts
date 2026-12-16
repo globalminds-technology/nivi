@@ -48,11 +48,21 @@ export class ZohoHttpClient {
       headers.set("Content-Type", "application/json;charset=UTF-8");
     }
 
-    const res = await fetch(url.toString(), {
-      cache: "no-store",
-      ...options,
-      headers,
-    });
+    let res: Response;
+    try {
+      res = await fetch(url.toString(), {
+        cache: "no-store",
+        ...options,
+        headers,
+      });
+    } catch (networkErr) {
+      if (attempt < 3) {
+        const waitMs = attempt * 1000;
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
+        return this.request(path, options, attempt + 1);
+      }
+      throw networkErr;
+    }
 
     // 1. Handle token expiration (401) with 1 retry
     if (res.status === 401 && attempt < 2) {
@@ -61,8 +71,8 @@ export class ZohoHttpClient {
       return this.request(path, options, attempt + 1);
     }
 
-    // 2. Handle rate limits (429) with backoff
-    if (res.status === 429 && attempt < 3) {
+    // 2. Handle rate limits (429) or transient Zoho 5xx errors with backoff
+    if ((res.status === 429 || res.status >= 500) && attempt < 3) {
       const waitMs = attempt * 1500;
       await new Promise((resolve) => setTimeout(resolve, waitMs));
       return this.request(path, options, attempt + 1);

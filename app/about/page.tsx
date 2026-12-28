@@ -56,7 +56,7 @@ export default function AboutPage() {
             </div>
 
             {/* ── 3. FOUNDERS EMBLEM & IDENTITY (Grand, Subtle Container with Elegant Italic Typography) ── */}
-            <div className="relative rounded-3xl bg-gradient-to-b from-[#FAF6EE] via-[#F6F1E5] to-[#FAF6EE] border border-[#C9A45C]/35 shadow-[0_12px_36px_rgba(7,60,53,0.06),0_0_0_1px_rgba(201,164,92,0.15)] p-6 sm:p-8 space-y-4 max-w-2xl mx-auto">
+            <div className="relative rounded-3xl bg-gradient-to-b from-[#FAF6EE] via-[#F6F1E5] to-[#FAF6EE] border border-[#C9A45C]/35 shadow-[0_12px_36px_rgba(7,60,53,0.06),0_0_0_1px_rgba(201,164,92,0.15)] p-6 sm:p-8 space-y-4 max-w-3xl mx-auto">
               {/* Founders emblem banner: Ni ✦ Vi · Nirmala & Vijayakala */}
               <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 py-2.5 px-6 rounded-2xl bg-[#FFFDF9] border border-[#C9A45C]/35 shadow-2xs text-[#996515]">
                 {/* Monogram with flowing italic serif in signature NiVi logo gold */}
@@ -75,16 +75,17 @@ export default function AboutPage() {
               </div>
 
               {/* Story Narrative with Signature Heading Tone */}
-              <p className="font-serif text-base sm:text-lg md:text-xl text-[#5C381E] font-bold leading-relaxed pt-1">
-                Our name reflects the bond of its founders—
+              <p className="font-serif text-base sm:text-lg md:text-xl text-[#5C381E] font-bold leading-relaxed tracking-[-0.01em] pt-1">
+                Our name reflects the bond of its founders
+                <br />
                 <span className="text-[#996515] font-extrabold italic mx-1">
                   “Ni” for Nirmala
                 </span>
-                and
+                &
                 <span className="text-[#996515] font-extrabold italic mx-1">
                   “Vi” for Vijayakala
                 </span>
-                —a lifelong friendship that blossomed into a shared dream of bringing authentic, heirloom-quality sarees to every woman.
+                a lifelong friendship that blossomed into a shared dream of bringing authentic, heirloom-quality sarees to every woman.
               </p>
             </div>
 

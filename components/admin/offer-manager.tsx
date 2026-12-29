@@ -521,7 +521,7 @@ export function OfferManager({
       const res = await uploadHeroBannerAction(fd);
       if (res.success) {
         setHeroImageUrl(res.data.publicUrl);
-        toast.success("Hero banner uploaded to Cloudflare R2!");
+        toast.success("Hero banner uploaded!");
       } else {
         toast.error(res.error || "Failed uploading hero banner.");
       }

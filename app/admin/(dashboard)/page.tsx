@@ -69,6 +69,7 @@ export default async function AdminProductsPage() {
   const activeCount = products.filter((p) => p.status === "active").length;
   const inactiveCount = products.filter((p) => p.status === "inactive").length;
   const inStockCount = products.filter((p) => p.stock > 0).length;
+  const totalStockUnits = products.reduce((sum, p) => sum + (p.stock > 0 ? p.stock : 0), 0);
 
   return (
     <div className="space-y-6">
@@ -140,8 +141,10 @@ export default async function AdminProductsPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#073C35]">{inStockCount}</div>
-            <p className="text-xs text-[#6B5A4A] mt-1">Ready for checkout</p>
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#073C35]">{totalStockUnits}</div>
+            <p className="text-xs text-[#6B5A4A] mt-1">
+              {inStockCount} {inStockCount === 1 ? "item" : "items"} ready for checkout
+            </p>
           </CardContent>
         </Card>
 

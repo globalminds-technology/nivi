@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { ProductForm, type InitialProductData } from "@/components/admin/product-form";
 import { Money } from "@/core/domain/value-objects/money";
 import { container } from "@/infrastructure/di/container";
+import { primaryColourRepository } from "@/infrastructure/attributes/primary-colour-repository";
 import { categoryRepository } from "@/infrastructure/categories/category-repository";
 
 interface EditProductPageProps {
@@ -43,10 +44,11 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
     notFound();
   }
 
-  const [categories, vendors, session] = await Promise.all([
+  const [categories, vendors, session, primaryColours] = await Promise.all([
     categoryRepository.list(),
     container.getVendors(),
     container.adminAuth.getCurrentSession(),
+    primaryColourRepository.list(),
   ]);
 
   const isManager = session?.role === "manager" || Boolean(session?.hideZohoBooks);
@@ -100,6 +102,7 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
         isEditing={true}
         availableCategories={categories}
         availableVendors={vendors}
+        availablePrimaryColours={primaryColours}
         hideCostPriceAndVendor={isManager}
       />
     </div>

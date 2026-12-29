@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { isDomainError } from "@/core/domain/errors/domain-errors";
 import { ProductInputDto } from "@/core/application/dto/product.dto";
+import { primaryColourRepository } from "@/infrastructure/attributes/primary-colour-repository";
 import { container } from "@/infrastructure/di/container";
 
 export type AdminActionResult<T> =
@@ -216,5 +218,105 @@ export async function getVendorsAction(): Promise<AdminActionResult<Array<{ id: 
   } catch (err: unknown) {
     console.error("Error fetching vendors from Zoho Books:", err);
     return { success: false, error: "Failed to fetch vendors from Zoho Books." };
+  }
+}
+
+const AddPrimaryColourSchema = z
+  .string()
+  .trim()
+  .min(1, "Colour name is required.")
+  .max(80, "Colour name must be 80 characters or fewer.");
+
+export async function addPrimaryColourAction(
+  colour: string,
+): Promise<AdminActionResult<{ colour: string; colours: string[] }>> {
+  try {
+    await container.adminAuth.requireAdmin();
+
+    const parsed = AddPrimaryColourSchema.safeParse(colour);
+    if (!parsed.success) {
+      return {
+        success: false,
+        error: parsed.error.issues[0]?.message || "Invalid colour name.",
+      };
+    }
+
+    const result = await primaryColourRepository.add(parsed.data);
+
+    return { success: true, data: result };
+  } catch (err: unknown) {
+    if (isDomainError(err)) {
+      return { success: false, error: err.message };
+    }
+    console.error("Error adding primary colour:", err);
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to save primary colour.",
+    };
+  }
+}
+
+export async function updatePrimaryColourAction(
+  oldColour: string,
+  newColour: string,
+): Promise<AdminActionResult<{ colour: string; colours: string[]; updatedProductsCount: number }>> {
+  try {
+    await container.adminAuth.requireAdmin();
+
+    const parsedOld = AddPrimaryColourSchema.safeParse(oldColour);
+    const parsedNew = AddPrimaryColourSchema.safeParse(newColour);
+    if (!parsedOld.success || !parsedNew.success) {
+      return {
+        success: false,
+        error:
+          parsedNew.error?.issues[0]?.message ||
+          parsedOld.error?.issues[0]?.message ||
+          "Invalid colour name.",
+      };
+    }
+
+    const renamed = await primaryColourRepository.rename(parsedOld.data, parsedNew.data);
+
+    // Sync all Zoho Books products that currently use the old primary colour
+    const allProducts = await container.listAdminProducts().execute({});
+    const targetLower = parsedOld.data.toLowerCase();
+    const matchingProducts = allProducts.filter(
+      (p) => p.attributes?.primaryColour?.trim().toLowerCase() === targetLower,
+    );
+
+    let updatedProductsCount = 0;
+    const updateUseCase = container.updateProduct();
+    for (const product of matchingProducts) {
+      await updateUseCase.execute(product.id, {
+        attributes: {
+          fabric: product.attributes?.fabric ?? null,
+          occasion: [...(product.attributes?.occasion ?? [])],
+          style: [...(product.attributes?.style ?? [])],
+          comfort: [...(product.attributes?.comfort ?? [])],
+          border: product.attributes?.border ?? null,
+          colourPalette: product.attributes?.colourPalette ?? null,
+          primaryColour: renamed.colour,
+        },
+      });
+      updatedProductsCount += 1;
+    }
+
+    return {
+      success: true,
+      data: {
+        colour: renamed.colour,
+        colours: renamed.colours,
+        updatedProductsCount,
+      },
+    };
+  } catch (err: unknown) {
+    if (isDomainError(err)) {
+      return { success: false, error: err.message };
+    }
+    console.error("Error updating primary colour:", err);
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to update primary colour.",
+    };
   }
 }

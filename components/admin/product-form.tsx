@@ -11,6 +11,7 @@ import {
   FolderPlus,
   ImagePlus,
   Layers,
+  Pencil,
   Plus,
   Save,
   Tag,
@@ -20,8 +21,10 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import {
+  addPrimaryColourAction,
   createProductAction,
   deleteProductImageAction,
+  updatePrimaryColourAction,
   updateProductAction,
   uploadProductImageAction,
 } from "@/app/actions/admin-products";
@@ -77,6 +80,7 @@ interface ProductFormProps {
   isEditing?: boolean;
   availableCategories?: Category[];
   availableVendors?: Array<{ id: string; name: string }>;
+  availablePrimaryColours?: string[];
   hideCostPriceAndVendor?: boolean;
 }
 
@@ -155,6 +159,7 @@ export function ProductForm({
   isEditing = false,
   availableCategories = [],
   availableVendors = [],
+  availablePrimaryColours = PRIMARY_COLOUR_OPTIONS,
   hideCostPriceAndVendor = false,
 }: ProductFormProps) {
   const router = useRouter();
@@ -203,6 +208,81 @@ export function ProductForm({
   const [border, setBorder] = useState(initialData?.attributes?.border ?? "");
   const [colourPalette, setColourPalette] = useState(initialData?.attributes?.colourPalette ?? "");
   const [primaryColour, setPrimaryColour] = useState(initialData?.attributes?.primaryColour ?? "");
+  const [primaryColourOptions, setPrimaryColourOptions] = useState<string[]>(() => {
+    const base = availablePrimaryColours.length > 0 ? [...availablePrimaryColours] : [...PRIMARY_COLOUR_OPTIONS];
+    const existing = initialData?.attributes?.primaryColour?.trim();
+    if (existing && !base.some((c) => c.toLowerCase() === existing.toLowerCase())) {
+      base.push(existing);
+    }
+    return base;
+  });
+  const [isAddingColour, setIsAddingColour] = useState(false);
+  const [newColourInput, setNewColourInput] = useState("");
+  const [isEditingColour, setIsEditingColour] = useState(false);
+  const [editColourInput, setEditColourInput] = useState("");
+  const [isSavingColour, setIsSavingColour] = useState(false);
+
+  const handleAddPrimaryColour = async () => {
+    const trimmed = newColourInput.trim();
+    if (!trimmed) {
+      toast.error("Please enter a colour name.");
+      return;
+    }
+
+    setIsSavingColour(true);
+    try {
+      const res = await addPrimaryColourAction(trimmed);
+      if (!res.success) {
+        toast.error(res.error);
+        return;
+      }
+      setPrimaryColourOptions(res.data.colours);
+      setPrimaryColour(res.data.colour);
+      setNewColourInput("");
+      setIsAddingColour(false);
+      toast.success(`Added "${res.data.colour}" to Primary Colour options.`);
+    } catch {
+      toast.error("Failed to save primary colour.");
+    } finally {
+      setIsSavingColour(false);
+    }
+  };
+
+  const handleUpdatePrimaryColour = async () => {
+    const oldVal = primaryColour.trim();
+    const newVal = editColourInput.trim();
+    if (!oldVal) {
+      toast.error("Select a colour to edit.");
+      return;
+    }
+    if (!newVal) {
+      toast.error("Please enter a colour name.");
+      return;
+    }
+
+    setIsSavingColour(true);
+    try {
+      const res = await updatePrimaryColourAction(oldVal, newVal);
+      if (!res.success) {
+        toast.error(res.error);
+        return;
+      }
+      setPrimaryColourOptions(res.data.colours);
+      setPrimaryColour(res.data.colour);
+      setEditColourInput("");
+      setIsEditingColour(false);
+      const count = res.data.updatedProductsCount;
+      toast.success(
+        count > 0
+          ? `Updated "${oldVal}" to "${res.data.colour}" and synced ${count} product(s) in Zoho Books.`
+          : `Updated "${oldVal}" to "${res.data.colour}".`,
+      );
+    } catch {
+      toast.error("Failed to update primary colour.");
+    } finally {
+      setIsSavingColour(false);
+    }
+  };
 
   const toggleOccasion = (val: string) => {
     setOccasions((prev) => (prev.includes(val) ? prev.filter((o) => o !== val) : [...prev, val]));
@@ -1064,19 +1144,143 @@ export function ProductForm({
 
                 <div className="space-y-1.5">
                   <FieldLabel className="text-xs">Primary Colour</FieldLabel>
-                  <select
-                    value={primaryColour}
-                    onChange={(e) => setPrimaryColour(e.target.value)}
-                    disabled={isPending}
-                    className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-xs focus:outline-none focus:ring-1 focus:ring-ring"
-                  >
-                    <option value="">Select colour...</option>
-                    {PRIMARY_COLOUR_OPTIONS.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="flex items-center gap-1.5">
+                    <select
+                      value={primaryColour}
+                      onChange={(e) => setPrimaryColour(e.target.value)}
+                      disabled={isPending || isSavingColour}
+                      className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-xs focus:outline-none focus:ring-1 focus:ring-ring"
+                    >
+                      <option value="">Select colour...</option>
+                      {primaryColourOptions.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setIsEditingColour(false);
+                        setIsAddingColour((prev) => !prev);
+                      }}
+                      disabled={isPending || isSavingColour}
+                      className="h-8 w-8 p-0 shrink-0"
+                      title="Add new primary colour"
+                      aria-label="Add new primary colour"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        if (!primaryColour) return;
+                        setIsAddingColour(false);
+                        setEditColourInput(primaryColour);
+                        setIsEditingColour((prev) => !prev);
+                      }}
+                      disabled={isPending || isSavingColour || !primaryColour}
+                      className="h-8 w-8 p-0 shrink-0"
+                      title="Edit selected primary colour"
+                      aria-label="Edit selected primary colour"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                  {isAddingColour && (
+                    <div className="flex items-center gap-1.5 pt-1">
+                      <Input
+                        value={newColourInput}
+                        onChange={(e) => setNewColourInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            void handleAddPrimaryColour();
+                          } else if (e.key === "Escape") {
+                            setIsAddingColour(false);
+                            setNewColourInput("");
+                          }
+                        }}
+                        placeholder="e.g. Teal / Peacock"
+                        disabled={isSavingColour}
+                        className="h-8 text-xs"
+                        autoFocus
+                      />
+                      <Button
+                        type="button"
+                        size="sm"
+                        onClick={() => void handleAddPrimaryColour()}
+                        disabled={isSavingColour || !newColourInput.trim()}
+                        className="h-8 px-2.5 text-xs shrink-0"
+                      >
+                        {isSavingColour ? <Spinner className="h-3 w-3" /> : "Add"}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          setIsAddingColour(false);
+                          setNewColourInput("");
+                        }}
+                        disabled={isSavingColour}
+                        className="h-8 w-8 p-0 shrink-0"
+                        title="Cancel"
+                        aria-label="Cancel adding colour"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  )}
+                  {isEditingColour && (
+                    <div className="flex items-center gap-1.5 pt-1">
+                      <Input
+                        value={editColourInput}
+                        onChange={(e) => setEditColourInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            void handleUpdatePrimaryColour();
+                          } else if (e.key === "Escape") {
+                            setIsEditingColour(false);
+                            setEditColourInput("");
+                          }
+                        }}
+                        placeholder="Rename selected colour"
+                        disabled={isSavingColour}
+                        className="h-8 text-xs"
+                        autoFocus
+                      />
+                      <Button
+                        type="button"
+                        size="sm"
+                        onClick={() => void handleUpdatePrimaryColour()}
+                        disabled={isSavingColour || !editColourInput.trim()}
+                        className="h-8 px-2.5 text-xs shrink-0"
+                      >
+                        {isSavingColour ? <Spinner className="h-3 w-3" /> : "Save"}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          setIsEditingColour(false);
+                          setEditColourInput("");
+                        }}
+                        disabled={isSavingColour}
+                        className="h-8 w-8 p-0 shrink-0"
+                        title="Cancel"
+                        aria-label="Cancel editing colour"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </div>
 

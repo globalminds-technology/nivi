@@ -12,15 +12,16 @@
       "4251796000000253001",
       "4251796000000054001"
     ],
-    "bannerImageUrl": "https://pub-603a291ba647417fbd757fbd40d1b708.r2.dev/banners/offer_1791544958921_1793080985012.png",
+    "bannerImageUrl": "https://pub-9cd7a5b79686403586f2b36558e927d6.r2.dev/banners/offer_1791544958921_1798527387162.jpg",
     "bannerTitle": null,
     "bannerSubtitle": null,
     "bannerCtaText": null,
     "createdAt": "2026-10-09T11:22:38.921Z",
-    "updatedAt": "2026-10-29T05:52:58.109Z",
+    "updatedAt": "2026-12-29T06:56:31.931Z",
     "displayOrder": 1,
     "imagePosition": "83% 92%",
     "imagePositionX": 83,
-    "imagePositionY": 92
+    "imagePositionY": 92,
+    "showOverlay": false
   }
 ]

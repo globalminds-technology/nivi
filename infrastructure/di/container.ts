@@ -95,7 +95,9 @@ const getProduct = lazy(() => new GetProduct(productRepository()));
 const getProductById = lazy(() => new GetProductById(productRepository()));
 const listByTag = lazy(() => new ListByTag(productRepository()));
 const listOffers = lazy(() => new ListOffers(productRepository(), clock()));
-const createProduct = lazy(() => new CreateProduct(productRepository(), cacheInvalidator()));
+const createProduct = lazy(
+  () => new CreateProduct(productRepository(), cacheInvalidator(), { maxProducts: env().MAX_CATALOG_PRODUCTS }),
+);
 const updateProduct = lazy(() => new UpdateProduct(productRepository(), cacheInvalidator()));
 const expireOffers = lazy(() => new ExpireOffers(productRepository(), clock(), cacheInvalidator()));
 const refreshCatalog = lazy(() => {

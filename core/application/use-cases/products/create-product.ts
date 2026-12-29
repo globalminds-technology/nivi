@@ -1,5 +1,5 @@
 import { type Product, type ProductProps } from "../../../domain/entities/product";
-import { ConflictError } from "../../../domain/errors/domain-errors";
+import { ConflictError, ValidationError } from "../../../domain/errors/domain-errors";
 import { toCalendarDate } from "../../../domain/value-objects/calendar-date";
 import { Money } from "../../../domain/value-objects/money";
 import { createOffer } from "../../../domain/value-objects/offer";
@@ -8,13 +8,27 @@ import type { ProductInputDto } from "../../dto/product.dto";
 import type { CacheInvalidator } from "../../ports/cache-invalidator";
 import type { ProductRepository } from "../../ports/product-repository";
 
+const DEFAULT_MAX_PRODUCTS = 200;
+
 export class CreateProduct {
+  private readonly maxProducts: number;
+
   constructor(
     private readonly productRepo: ProductRepository,
     private readonly cacheInvalidator: CacheInvalidator,
-  ) {}
+    options?: { maxProducts?: number },
+  ) {
+    this.maxProducts = options?.maxProducts ?? DEFAULT_MAX_PRODUCTS;
+  }
 
   async execute(dto: ProductInputDto): Promise<Product> {
+    const existingProducts = await this.productRepo.list();
+    if (existingProducts.length >= this.maxProducts) {
+      throw new ValidationError(
+        "Unable to add product at the moment. Please contact your administrator.",
+      );
+    }
+
     const sku = toSku(dto.sku);
     const existing = await this.productRepo.getBySku(sku);
     if (existing) {

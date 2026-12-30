@@ -15,6 +15,7 @@ const CategoryInputSchema = z.object({
   name: z.string().min(2, "Category name must be at least 2 characters"),
   slug: z.string().min(2, "Slug must be at least 2 characters").regex(/^[a-z0-9_-]+$/, "Slug can only contain lowercase letters, numbers, hyphens and underscores"),
   description: z.string().default(""),
+  seoText: z.string().nullable().optional(),
   imageUrl: z.string().nullable().optional(),
   displayOrder: z.number().int().optional(),
 });
@@ -48,6 +49,7 @@ export async function upsertCategoryAction(
       name: parsed.data.name.trim(),
       slug: parsed.data.slug.trim().toLowerCase(),
       description: parsed.data.description.trim(),
+      seoText: parsed.data.seoText?.trim() || null,
       imageUrl: parsed.data.imageUrl || null,
       displayOrder: parsed.data.displayOrder ?? 99,
     });
@@ -55,6 +57,7 @@ export async function upsertCategoryAction(
     revalidatePath("/admin/categories");
     revalidatePath("/admin/products/new");
     revalidatePath("/admin");
+    revalidatePath("/collections");
     revalidatePath("/");
 
     return { success: true, data: saved };

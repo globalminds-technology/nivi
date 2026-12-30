@@ -50,6 +50,7 @@ const envSchema = z.object({
 
   // Security & Admin Auth
   CRON_SECRET: optionalString,
+  MAX_CATALOG_PRODUCTS: emptyToUndefined(z.coerce.number().int().min(1).default(200)),
   ADMIN_EMAIL: emptyToUndefined(z.string().email().optional()),
   ADMIN_PASSWORD: optionalString,
   ADMIN_PASSWORD_HASH: optionalString,

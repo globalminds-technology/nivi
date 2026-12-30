@@ -1,8 +1,9 @@
 {
+
   "imageUrl": "https://pub-9cd7a5b79686403586f2b36558e927d6.r2.dev/banners/hero_flagship_1798527351312.jpg",
   "active": true,
   "displayOrder": 0,
-  "tagline": "TIMELESS TRADITIONS FOR THE JOY",
+  "tagline": "TIMELESS TRADITIONS",
   "title": "Sarees for Every Story",
   "subtitle": "Explore our curated collection of exquisite sarees that blend tradition, elegance and modern grace.",
   "primaryCtaText": "Shop Collection",
@@ -15,4 +16,5 @@
   "imagePositionY": 50,
   "objectPosition": "50% 50%",
   "updatedAt": "2026-12-29T06:56:01.265Z"
+
 }

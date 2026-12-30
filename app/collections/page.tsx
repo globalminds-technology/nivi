@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Header } from "@/components/store/header";
 import { Footer } from "@/components/store/footer";
@@ -5,15 +6,10 @@ import { CollectionsView } from "@/components/store/collections-view";
 import type { StoreProductData } from "@/components/store/product-card";
 import { productSlug } from "@/core/domain/entities/product";
 import { Money } from "@/core/domain/value-objects/money";
+import { categoryRepository } from "@/infrastructure/categories/category-repository";
 import { container } from "@/infrastructure/di/container";
 
 export const instant = false;
-
-export const metadata = {
-  title: "Handcrafted Collections — NiVi Sarees",
-  description:
-    "Explore our complete collection of handcrafted silk sarees, bridal master weaves, and festive handlooms. Delivered nationwide.",
-};
 
 interface CollectionsPageProps {
   searchParams: Promise<{
@@ -23,6 +19,24 @@ interface CollectionsPageProps {
     tag?: string;
     sort?: string;
   }>;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: CollectionsPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const cat = (params.category || "").trim();
+  if (cat && cat.toLowerCase() !== "all") {
+    return {
+      title: `${cat} — NiVi Sarees`,
+      description: `Shop ${cat} handcrafted sarees at NiVi. Authentic weaves delivered across India.`,
+    };
+  }
+  return {
+    title: "Handcrafted Collections — NiVi Sarees",
+    description:
+      "Explore our complete collection of handcrafted silk sarees, bridal master weaves, and festive handlooms. Delivered nationwide.",
+  };
 }
 
 function normalizeTagKey(tag: string): string {
@@ -53,11 +67,15 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
   const sort = (params.sort || "featured").trim().toLowerCase();
 
   let storeProducts: StoreProductData[] = [];
-  try {
-    const listUseCase = container.listProducts();
-    const domainProducts = await listUseCase.execute({ status: "active" });
+  const [domainProductsResult, zohoCategories] = await Promise.all([
+    container.listProducts().execute({ status: "active" }).catch((err) => {
+      console.error("[CollectionsPage] Failed loading products:", err);
+      return [];
+    }),
+    categoryRepository.list().catch(() => []),
+  ]);
 
-    storeProducts = domainProducts.map((p) => ({
+  storeProducts = domainProductsResult.map((p) => ({
       id: p.id,
       sku: p.sku,
       name: p.name,
@@ -78,10 +96,11 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
             label: p.offer.label,
           }
         : null,
-    }));
-  } catch (err) {
-    console.error("[CollectionsPage] Failed loading products:", err);
-  }
+  }));
+
+  const categorySeoEntries = zohoCategories
+    .filter((c) => c.seoText && c.seoText.trim().length > 0)
+    .map((c) => ({ name: c.name, slug: c.slug, seoText: c.seoText!.trim() }));
 
   const availableCategories = Array.from(
     new Set(storeProducts.map((p) => p.category).filter(Boolean) as string[])
@@ -171,6 +190,7 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
             hasPrev: validPage > 1,
           }}
           availableCategories={availableCategories}
+          categorySeoEntries={categorySeoEntries}
           initialCategory={categoryFilter}
           initialQuery={query}
           initialSort={sort}

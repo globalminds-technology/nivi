@@ -49,6 +49,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [description, setDescription] = useState("");
+  const [seoText, setSeoText] = useState("");
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -61,6 +62,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
     setName("");
     setSlug("");
     setDescription("");
+    setSeoText("");
     setImageUrl(null);
     setImageFile(null);
     setImagePreview(null);
@@ -72,6 +74,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
     setName(cat.name);
     setSlug(cat.slug);
     setDescription(cat.description || "");
+    setSeoText(cat.seoText || "");
     setImageUrl(cat.imageUrl || null);
     setImageFile(null);
     setImagePreview(cat.imageUrl || null);
@@ -147,6 +150,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
         name: name.trim(),
         slug: slug.trim().toLowerCase(),
         description: description.trim(),
+        seoText: seoText.trim() || null,
         imageUrl: finalImageUrl,
       });
 
@@ -342,6 +346,26 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                 placeholder="Short tagline for storefront category banner..."
                 disabled={isPending || uploadingImage}
               />
+            </Field>
+
+            <Field>
+              <div className="flex items-center justify-between">
+                <FieldLabel htmlFor="catSeoText">Category SEO Text</FieldLabel>
+                <span className="text-[11px] text-muted-foreground font-mono">
+                  {seoText.trim() ? seoText.trim().split(/\s+/).length : 0} words
+                </span>
+              </div>
+              <Textarea
+                id="catSeoText"
+                rows={4}
+                value={seoText}
+                onChange={(e) => setSeoText(e.target.value)}
+                placeholder="Write 100–150 words describing this saree category for Google & shoppers..."
+                disabled={isPending || uploadingImage}
+              />
+              <FieldDescription>
+                Recommended 100–150 words. Displayed on the storefront category page.
+              </FieldDescription>
             </Field>
 
             {/* Cover Photo Upload */}

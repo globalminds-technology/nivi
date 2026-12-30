@@ -31,10 +31,17 @@ interface PaginationData {
   hasPrev: boolean;
 }
 
+interface CategorySeoEntry {
+  name: string;
+  slug: string;
+  seoText: string;
+}
+
 interface CollectionsViewProps {
   initialProducts: StoreProductData[];
   initialPagination: PaginationData;
   availableCategories: string[];
+  categorySeoEntries?: CategorySeoEntry[];
   initialCategory?: string;
   initialQuery?: string;
   initialSort?: string;
@@ -44,6 +51,7 @@ export function CollectionsView({
   initialProducts,
   initialPagination,
   availableCategories,
+  categorySeoEntries = [],
   initialCategory = "",
   initialQuery = "",
   initialSort = "featured",
@@ -361,6 +369,31 @@ export function CollectionsView({
           </div>
         </div>
       )}
+
+      {/* Category SEO Description Block (100–150 words) */}
+      {(() => {
+        if (!category || category === "all" || categorySeoEntries.length === 0) return null;
+        const normSelected = category.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const matchedSeo = categorySeoEntries.find((entry) => {
+          const nName = entry.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+          const nSlug = entry.slug.toLowerCase().replace(/[^a-z0-9]/g, "");
+          return nName === normSelected || nSlug === normSelected;
+        });
+        if (!matchedSeo) return null;
+        return (
+          <section
+            aria-label={`${matchedSeo.name} overview`}
+            className="mt-10 pt-6 border-t border-[#D5CCBB]/60 max-w-4xl"
+          >
+            <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#073C35] mb-2">
+              About {matchedSeo.name}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#5C4B3B] whitespace-pre-line">
+              {matchedSeo.seoText}
+            </p>
+          </section>
+        );
+      })()}
     </div>
   );
 }
